@@ -27,8 +27,11 @@ const BASE_URL = process.argv[2];
   step("hero CTA: " + cta.join(" -> "));
   await Promise.all([page.waitForNavigation({ waitUntil: "networkidle2" }), page.click(".hero a.btn")]);
   step("on " + page.url());
-  await page.type("#signup-form input[name=name]", "Test");
+  await page.type("#signup-form input[name=first_name]", "Test");
+  await page.type("#signup-form input[name=last_name]", "Learner");
   await page.type("#signup-form input[name=email]", "test.learner@example.com");
+  await page.type("#signup-form input[name=phone]", "512-555-0100");
+  await page.type("#signup-form textarea[name=learning_goals]", "I want to write my first programs.");
   const local = provider.endsWith("/local");
   if (local) {
     await Promise.all([page.waitForNavigation({ waitUntil: "networkidle2" }), page.click("#signup-form button[type=submit]")]);

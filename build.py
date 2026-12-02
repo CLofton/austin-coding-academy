@@ -338,8 +338,20 @@ def build():
 <p>Free, start to finish. Your first lesson opens as soon as you sign up.</p>
 {google}
 <form class="auth" id="signup-form" novalidate>
-<label>First name<input name="name" autocomplete="given-name" required></label>
+<div class="name-row">
+<label>First name<input name="first_name" autocomplete="given-name" required maxlength="100"></label>
+<label>Last name<input name="last_name" autocomplete="family-name" required maxlength="100"></label>
+</div>
 <label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" aria-describedby="phone-hint"></label>
+<p class="hint" id="phone-hint">We use your number only to help with your learning. No marketing messages.</p>
+<label>What do you want to learn about AI?<textarea name="learning_goals" rows="3" required maxlength="2000"></textarea></label>
+<div class="chips" role="group" aria-label="Quick answers">
+<button type="button" class="chip" data-goal="I want to write my first programs.">Write my first programs</button>
+<button type="button" class="chip" data-goal="I want to build tools with AI.">Build tools with AI</button>
+<button type="button" class="chip" data-goal="I want to keep AI tools safe.">Keep AI tools safe</button>
+<button type="button" class="chip" data-goal="I'm just curious and want to start.">Just curious</button>
+</div>
 <button class="btn" type="submit">Start my first lesson</button>
 <p id="signup-msg" class="msg" role="status"></p></form>
 <p class="note">Already signed up? <a href="{BASE}/login/">Log in</a>.</p></div>""", desc="Sign up free and start your first coding lesson right away."))
@@ -353,7 +365,14 @@ def build():
 <p id="login-msg" class="msg" role="status"></p></form>
 <p class="note">New here? <a href="{BASE}/signup/">{CTA}</a>.</p></div>"""))
 
-    write("/account/", page("My progress", f"""<div class="wrap page"><h1>My progress</h1><div id="account"><p>Loading...</p></div></div>"""))
+    write("/account/", page("My progress", f"""<div class="wrap page"><h1>My progress</h1><div id="account"><p>Loading...</p></div>
+<template id="goal-chips-template"><div class="chips" role="group" aria-label="Quick answers">
+<button type="button" class="chip" data-goal="I want to write my first programs.">Write my first programs</button>
+<button type="button" class="chip" data-goal="I want to build tools with AI.">Build tools with AI</button>
+<button type="button" class="chip" data-goal="I want to keep AI tools safe.">Keep AI tools safe</button>
+<button type="button" class="chip" data-goal="I'm just curious and want to start.">Just curious</button>
+</div></template>
+</div>"""))
 
     write("/about/", page("About", f"""<div class="wrap narrow page"><h1>About {BRAND_HTML}</h1>
 <p>{BRAND_HTML} is a free online school. You learn through short lessons, hands-on practice, and guided projects. Introductory Python lessons run directly in your browser.</p>
