@@ -128,13 +128,4 @@
     });
   });
 
-  function paintClocks() {
-    var els = document.querySelectorAll("[data-hud-clock]");
-    if (!els.length) return;
-    var d = new Date(), pad = function (n) { return n < 10 ? "0" + n : "" + n; };
-    var stamp = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + " LOCAL";
-    Array.prototype.forEach.call(els, function (el) { el.textContent = stamp; });
-  }
-  paintClocks();
-  setInterval(paintClocks, 1000);
 })();

@@ -94,16 +94,16 @@ def page(title, body, active="", desc="", body_attrs="", scripts=("auth", "app")
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(full_title)}</title><meta name="description" content="{esc(desc)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308060a' stroke='%232ee8d6' stroke-width='2'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23ff2e2e'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='%232ee8d6' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#08060a"><link rel="preload" href="{BASE}/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{BASE}/css/site.css"></head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232666EF'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2666EF"><link rel="preload" href="{BASE}/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{BASE}/css/site.css"></head>
 <body{body_attrs}><a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="sysbar" aria-hidden="true"><span>SYS.ONLINE</span><span class="hide-sm">30.267°N 97.743°W</span><span class="hide-sm" data-hud-clock>LOCAL</span><span>CHANNEL OPEN // 100% FREE</span></div>
-<div class="wrap">
+<header class="site"><div class="wrap">
 <a class="brand" href="{BASE}/"><span class="mark" aria-hidden="true">ACA</span><span>{BRAND_HTML}</span></a>
-<nav class="main" aria-label="Main">{nav('/courses/', 'Courses', 'courses')}{nav('/about/', 'About', 'about')}{nav('/contact/', 'Contact', 'contact')}<span id="nav-account"><a href="{BASE}/login/">Log in</a></span><a class="btn small hide-when-in" href="{BASE}/signup/">{CTA}</a></nav>
+<nav class="main" aria-label="Main">{nav('/courses/', 'Courses', 'courses')}{nav('/about/', 'About', 'about')}{nav('/contact/', 'Contact', 'contact')}<span id="nav-account"><a href="{BASE}/login/">Log in</a></span></nav>
+<a class="btn small hide-when-in cta" href="{BASE}/signup/"><span class="cta-full">{CTA}</span><span class="cta-short">Sign up</span></a>
 </div></header>
 <main id="main">{body}</main>
-<footer class="site"><div class="wrap"><span>{BRAND_HTML} · Free coding and AI lessons</span><span class="flavor">The machines are learning. So should you.</span><span><a href="{BASE}/courses/">Courses</a> · <a href="{BASE}/about/">About</a> · <a href="{BASE}/contact/">Contact</a></span></div></footer>
+<footer class="site"><div class="wrap"><span>{BRAND_HTML} · Free coding and AI lessons</span><span><a href="{BASE}/courses/">Courses</a> · <a href="{BASE}/about/">About</a> · <a href="{BASE}/contact/">Contact</a></span></div></footer>
 {js}</body></html>"""
 
 def write(rel: str, content: str):
@@ -138,13 +138,13 @@ def project_lessons(order):
 
 COURSES = [
     {"id": "python", "title": "Python from zero", "level": "Start here",
-     "blurb": "Write your first line of code today. Learn the Python you need for AI work. Code runs in your browser.",
+     "blurb": "Write your first line of code today. It runs in your browser.",
      "lessons": PY_LESSONS, "kind": "python"},
     {"id": "build-with-ai", "title": "Build with AI", "level": "After Python from zero",
-     "blurb": "Fifteen hands-on projects. Build tools that use AI models and check that they work. Each one comes with starter code and tests.",
+     "blurb": "Fifteen projects with starter code and tests.",
      "lessons": project_lessons(AI_ORDER), "kind": "project"},
     {"id": "keep-ai-safe", "title": "Keep AI safe", "level": "After Build with AI",
-     "blurb": "Eight projects on keeping AI tools safe: limit what they can do, protect personal data, and keep a record you can trust.",
+     "blurb": "Eight projects on keeping AI tools safe.",
      "lessons": project_lessons(SAFE_ORDER), "kind": "project"},
 ]
 
@@ -237,84 +237,27 @@ def build():
         [{"id": c["id"], "title": c["title"], "lessons": [{"slug": l["slug"], "title": l["title"]} for l in c["lessons"]]} for c in COURSES]) + ";\n")
 
     total = sum(len(c["lessons"]) for c in COURSES)
-    home = f"""<section class="hero">
-<div class="hero-fx" aria-hidden="true">
-<div class="haze"></div>
-<div class="rain"></div>
-<div class="rain rain-2"></div>
-<svg class="skyline" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="build" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1016"/><stop offset="1" stop-color="#0a0608"/></linearGradient>
-    <pattern id="w1" width="10" height="12" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="4" height="5" fill="#2ee8d6" opacity=".45"/></pattern>
-    <pattern id="w2" width="10" height="12" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="4" height="5" fill="#ff7a2a" opacity=".4"/></pattern>
-    <pattern id="w3" width="10" height="12" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="4" height="5" fill="#7cff4d" opacity=".22"/></pattern>
-  </defs>
-  <g fill="url(#build)" stroke="#2a181c" stroke-width="1">
-    <rect x="0" y="88" width="70" height="92"/>
-    <rect x="68" y="46" width="86" height="134"/>
-    <polygon points="200,180 200,30 248,12 248,30 292,30 292,180"/>
-    <rect x="288" y="78" width="64" height="102"/>
-    <rect x="348" y="54" width="96" height="126"/>
-    <rect x="440" y="96" width="50" height="84"/>
-    <rect x="486" y="38" width="78" height="142"/>
-    <polygon points="560,180 560,22 600,4 610,22 640,22 640,180"/>
-    <rect x="636" y="84" width="88" height="96"/>
-    <rect x="720" y="60" width="70" height="120"/>
-    <rect x="786" y="28" width="110" height="152"/>
-    <rect x="890" y="72" width="58" height="108"/>
-    <polygon points="944,180 944,40 980,18 1020,40 1020,180"/>
-    <rect x="1016" y="88" width="80" height="92"/>
-    <rect x="1090" y="50" width="110" height="130"/>
-  </g>
-  <g>
-    <rect x="8" y="98" width="54" height="70" fill="url(#w2)" opacity=".7"/>
-    <rect x="78" y="58" width="66" height="110" fill="url(#w1)"/>
-    <rect x="212" y="40" width="68" height="120" fill="url(#w1)"/>
-    <rect x="358" y="66" width="76" height="100" fill="url(#w2)"/>
-    <rect x="498" y="50" width="56" height="116" fill="url(#w3)"/>
-    <rect x="572" y="32" width="56" height="130" fill="url(#w1)"/>
-    <rect x="732" y="72" width="50" height="96" fill="url(#w2)"/>
-    <rect x="800" y="40" width="84" height="124" fill="url(#w1)"/>
-    <rect x="956" y="52" width="52" height="108" fill="url(#w2)"/>
-    <rect x="1104" y="62" width="84" height="104" fill="url(#w3)"/>
-  </g>
-  <line x1="248" y1="12" x2="248" y2="-8" stroke="#ff7a2a" stroke-width="2"/>
-  <line x1="600" y1="4" x2="600" y2="-16" stroke="#2ee8d6" stroke-width="2"/>
-  <line x1="980" y1="18" x2="980" y2="-6" stroke="#ff7a2a" stroke-width="1.5"/>
-</svg>
-<div class="horizon"></div>
-<div class="eye"></div>
-<div class="reticle"><b></b></div>
-<div class="scan"></div>
-<div class="frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-<div class="hud hud-tl"><span>OPTICAL // 30.267°N 97.743°W</span><span class="ok">CAM-07 · ATX SECTOR</span></div>
-<div class="hud hud-tr"><span class="sig">SIGNAL INTERCEPTED</span><span class="ok">CH-09 · OPEN</span></div>
-<div class="hud hud-bl"><span>REC ● FEED 07</span><span>SRC <span class="redact"></span> ACA NODE</span></div>
-<div class="hud hud-br"><span data-hud-clock>LOCAL</span><span class="ok">UPLINK ACTIVE</span></div>
-<div class="holo holo-a">LEARNING NODE</div>
-<div class="holo holo-b">OPEN ACCESS</div>
-</div>
-<div class="wrap">
-<span class="free">100% free</span>
-<h1 class="glitch" data-text="Learn to code and build with AI.">Learn to code and <span class="hl">build with AI.</span><span class="caret" aria-hidden="true"></span></h1>
-<p class="lede">Start with your first line of Python today. Then build real AI tools, one project at a time. Every lesson is free.</p>
-<div class="actions"><a class="btn" href="{BASE}/signup/">{CTA}</a><a class="btn ghost" href="{BASE}/courses/">See the courses</a></div>
+    home = f"""<section class="hero"><div class="wrap narrow">
+<h1>Learn to code and build with AI.</h1>
+<p class="lede">Every lesson is free. Start with Python in your browser.</p>
+<p class="actions"><a class="btn" href="{BASE}/signup/">{CTA}</a></p>
 </div></section>
-<section class="band"><div class="wrap"><h2>How it works</h2><ol class="steps">
-<li><strong>Sign up.</strong> Your name and email. It takes under a minute.</li>
-<li><strong>Your first lesson opens.</strong> You write code right away.</li>
-<li><strong>Code runs in your browser.</strong> Nothing to install to start.</li>
+<section class="band"><div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+<li><strong>Sign up.</strong> Name and email. It takes under a minute.</li>
+<li><strong>Your first lesson opens.</strong> You write code in your browser.</li>
 <li><strong>Your progress saves.</strong> Pick up where you left off.</li>
-</ol></div></section>
-<section class="band alt"><div class="wrap"><h2>Three courses, {total} lessons</h2>{course_cards()}</div></section>
-<section class="band"><div class="wrap narrow"><h2>Who it is for</h2>
-<p>Anyone who wants to learn. Bring a computer and some curiosity. You can start with zero experience.</p>
-<p>You learn by doing. Each lesson has code you run and a quick check. Each project comes with starter code and tests, so you know when it works.</p>
-<p class="actions" style="margin-top:24px"><a class="btn" href="{BASE}/signup/">{CTA}</a></p></div></section>"""
+</ol>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Courses</h2>
+{course_cards()}
+</div></section>"""
     write("/", page(NAME, home))
 
     write("/courses/", page("Courses", f"""<div class="wrap page"><h1>Free courses</h1>
-<p style="font-size:1.1rem;color:var(--ink2);max-width:680px">Take them in order, or jump to what you need. Every lesson is free.</p>
+<p class="intro">Every lesson is free. Take them in order, or jump to what you need.</p>
 {course_cards()}<p class="actions" style="margin-top:28px"><a class="btn hide-when-in" href="{BASE}/signup/">{CTA}</a></p></div>""", active="courses"))
 
     google = '<button type="button" class="btn google" hidden>Continue with Google</button><p class="or" hidden>or use your email</p>'
@@ -340,13 +283,9 @@ def build():
     write("/account/", page("My progress", f"""<div class="wrap page"><h1>My progress</h1><div id="account"><p>Loading...</p></div></div>"""))
 
     write("/about/", page("About", f"""<div class="wrap narrow page"><h1>About {BRAND_HTML}</h1>
-<p>{BRAND_HTML} is a free online school. You learn to code, then you learn to build with AI.</p>
-<p>Every course is free. You sign up and start right away.</p>
-<h2>How you learn</h2>
-<ul><li>Short lessons with code you run in your browser.</li><li>A quick check at the end of each lesson.</li><li>Projects with starter code and tests, so you can see your work pass.</li></ul>
-<h2>Practice data</h2>
-<p>Every example, name, and record in these lessons is made up for practice. Please keep real personal data out of your practice work too.</p>
-<p class="actions" style="margin-top:24px"><a class="btn hide-when-in" href="{BASE}/signup/">{CTA}</a></p></div>""", active="about"))
+<p>{BRAND_HTML} is a free online school. You learn to code, then build with AI, in short lessons that run in your browser.</p>
+<p class="note">Every example is made up for practice. Please keep real personal data out of your work too.</p>
+<p class="actions" style="margin-top:32px"><a class="btn hide-when-in" href="{BASE}/signup/">{CTA}</a></p></div>""", active="about"))
 
     write("/contact/", page("Contact", f"""<div class="wrap narrow page"><h1>Contact</h1>
 <p>Questions about a lesson or your account? Email us.</p>
