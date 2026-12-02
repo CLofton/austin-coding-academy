@@ -41,18 +41,25 @@
     }
   };
 
-  /* Supabase provider. Needs a project URL + anon key in config.js and this table:
-   *   create table lesson_progress (user_id uuid references auth.users not null default auth.uid(),
-   *     lesson_id text not null, completed_at timestamptz not null default now(), primary key (user_id, lesson_id));
-   *   alter table lesson_progress enable row level security;
-   *   create policy "own rows" on lesson_progress for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  /* Supabase provider. Project URL + publishable key come from js/config.js (public by design).
+   * Tables (see supabase/migrations): profiles (auto-created on signup) and lesson_progress,
+   * both protected by row level security so each learner only reaches their own rows.
    */
+  /* First sign-in on a device that has progress saved in the browser: copy it into the account once. */
+  function migrateLocal() {
+    var local = read(KEY_PROG, {}), ids = Object.keys(local);
+    if (!session || !ids.length) return null;
+    var rows = ids.map(function (id) { return { user_id: session.user.id, lesson_id: id, completed_at: local[id] }; });
+    return client.from("lesson_progress").upsert(rows, { onConflict: "user_id,lesson_id", ignoreDuplicates: true })
+      .then(function (r) { if (!r.error) localStorage.removeItem(KEY_PROG); });
+  }
+
   var client = null, session = null;
   var supa = {
     name: "supabase",
     supportsGoogle: !!A.google,
     ready: function () {
-      return loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js").then(function () {
+      return loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js").then(function () {
         client = window.supabase.createClient(A.supabaseUrl, A.supabaseAnonKey);
         client.auth.onAuthStateChange(function (_e, s) { session = s; });
         return client.auth.getSession().then(function (r) { session = r.data.session; });
@@ -69,7 +76,10 @@
     },
     signIn: function (o) {
       return client.auth.signInWithOtp({ email: o.email.trim(), options: { shouldCreateUser: false, emailRedirectTo: url(o.next || "/account/") } })
-        .then(function (r) { return r.error ? { error: r.error.message } : { pending: true }; });
+        .then(function (r) {
+          if (r.error) return { error: /signups not allowed|not found/i.test(r.error.message) ? "not_found" : r.error.message };
+          return { pending: true };
+        });
     },
     google: function (o) {
       return client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: url((o && o.next) || C.firstLesson) + "?welcome=1" } })
@@ -84,7 +94,7 @@
     },
     saveProgress: function (id, done) {
       var q = done
-        ? client.from("lesson_progress").upsert({ user_id: session.user.id, lesson_id: id, completed_at: new Date().toISOString() })
+        ? client.from("lesson_progress").upsert({ user_id: session.user.id, lesson_id: id }, { onConflict: "user_id,lesson_id", ignoreDuplicates: true })
         : client.from("lesson_progress").delete().eq("lesson_id", id);
       return q.then(function () { return supa.loadProgress(); });
     }

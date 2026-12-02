@@ -29,33 +29,16 @@ Commit `docs/` after building.
 Routes: `/`, `/courses/`, `/signup/`, `/login/`, `/account/`, `/about/`, `/contact/`, `/learn/<course>/`, `/learn/<course>/<lesson>/`.
 Sign-up sends the learner to `/learn/python/first-program/?welcome=1`.
 
-## Turn on real accounts (Supabase magic link + Google)
+## Accounts (Supabase)
 
-1. Create a free Supabase project. Copy the Project URL and the anon public key.
-2. In Supabase SQL editor run:
+Live accounts use Supabase project `rkseqgeuvfzagawvsdss` ("aca", us-east-1, free plan). The project URL and publishable key are in `build.py` (public by design). Schema is in `supabase/migrations/`. Row level security limits each learner to their own rows.
 
-```sql
-create table lesson_progress (
-  user_id uuid not null default auth.uid() references auth.users on delete cascade,
-  lesson_id text not null,
-  completed_at timestamptz not null default now(),
-  primary key (user_id, lesson_id)
-);
-alter table lesson_progress enable row level security;
-create policy "own rows" on lesson_progress for all
-  using (auth.uid() = user_id) with check (auth.uid() = user_id);
-```
+Dashboard settings (the connector cannot set these):
+1. Authentication → URL Configuration: Site URL `https://clofton.github.io/austin-coding-academy/`; Redirect URLs add `https://clofton.github.io/austin-coding-academy/**` and `http://localhost:8765/**`.
+2. Authentication → Sign In / Providers → Google (optional): needs a Google Cloud OAuth client ID and secret. Then rebuild with `ACA_GOOGLE=1`.
+3. For volume, add custom SMTP (Authentication → Emails → SMTP). The built-in sender is rate limited.
 
-3. Auth → URL configuration: Site URL = the live site; add redirect URLs for `/learn/python/first-program/` and `/account/`.
-4. Optional Google: Auth → Providers → Google, paste a Google Cloud OAuth client ID/secret.
-5. Rebuild:
-
-```bash
-ACA_AUTH_PROVIDER=supabase ACA_SUPABASE_URL=https://xxxx.supabase.co \
-ACA_SUPABASE_ANON_KEY=... ACA_GOOGLE=1 python3 build.py
-```
-
-The anon key is public by design. Row level security keeps each learner to their own rows.
+To fall back to browser-only storage: `ACA_AUTH_PROVIDER=local python3 build.py`.
 
 ## Copy rules
 

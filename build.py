@@ -18,10 +18,12 @@ BRAND_HTML = 'Aust<span class="i">I</span>n Coding Academy'
 FIRST_LESSON = "/learn/python/first-program/"
 CTA = "Sign up and start learning"
 
+# Supabase project "aca" (us-east-1). The URL and publishable key are public by design;
+# row level security keeps each learner to their own rows. Never put a service_role/secret key here.
 AUTH = {
-    "provider": os.environ.get("ACA_AUTH_PROVIDER", "local"),
-    "supabaseUrl": os.environ.get("ACA_SUPABASE_URL", ""),
-    "supabaseAnonKey": os.environ.get("ACA_SUPABASE_ANON_KEY", ""),
+    "provider": os.environ.get("ACA_AUTH_PROVIDER", "supabase"),
+    "supabaseUrl": os.environ.get("ACA_SUPABASE_URL", "https://rkseqgeuvfzagawvsdss.supabase.co"),
+    "supabaseAnonKey": os.environ.get("ACA_SUPABASE_ANON_KEY", "sb_publishable_Y-K-n3b2xeAjr2C6Lc19sQ_2fzJYilq"),
     "google": os.environ.get("ACA_GOOGLE", "") == "1",
 }
 

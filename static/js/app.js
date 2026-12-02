@@ -58,7 +58,7 @@
         auth.signIn({ email: email, next: safeNext(qs("next")) }).then(function (r) {
           if (r.error === "not_found") {
             msg.className = "msg err";
-            msg.innerHTML = 'We could not find that email on this device. <a href="' + B + '/signup/">Sign up free</a> to start.';
+            msg.innerHTML = 'We could not find that email' + (C.auth.provider === "supabase" ? "" : " on this device") + '. <a href="' + B + '/signup/">Sign up free</a> to start.';
             return;
           }
           if (r.error) { msg.className = "msg err"; msg.textContent = r.error; return; }
