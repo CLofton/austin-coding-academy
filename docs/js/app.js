@@ -25,7 +25,10 @@
 
     // Google buttons only when the provider supports it
     $$(".google").forEach(function (b) {
-      if (!auth.supportsGoogle) { b.hidden = true; var or = b.nextElementSibling; if (or && or.classList.contains("or")) or.hidden = true; return; }
+      var or = b.nextElementSibling;
+      if (!auth.supportsGoogle) { b.hidden = true; if (or && or.classList.contains("or")) or.hidden = true; return; }
+      b.hidden = false;
+      if (or && or.classList.contains("or")) or.hidden = false;
       b.addEventListener("click", function () { auth.google({ next: safeNext(qs("next")) }); });
     });
 
@@ -124,4 +127,14 @@
       }
     });
   });
+
+  function paintClocks() {
+    var els = document.querySelectorAll("[data-hud-clock]");
+    if (!els.length) return;
+    var d = new Date(), pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+    var stamp = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + " LOCAL";
+    Array.prototype.forEach.call(els, function (el) { el.textContent = stamp; });
+  }
+  paintClocks();
+  setInterval(paintClocks, 1000);
 })();
