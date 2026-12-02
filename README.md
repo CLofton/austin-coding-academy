@@ -45,3 +45,34 @@ To fall back to browser-only storage: `ACA_AUTH_PROVIDER=local python3 build.py`
 Name is always styled **AustIn Coding Academy**. 100% free, one CTA ("Sign up and start learning"), no application, waitlist or payment.
 Banned in output: in-person, campus, evening, corporate, team training, tuition, cohort, office hours, hire-a-grad, old school names.
 Check: `rg -i -e 'in-person|in person|campus|evening|corporate|team training|tuition|cohort|zollege|mindpress school|austin ai academy' docs`
+
+## Build options
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `ACA_BASE` | `/austin-coding-academy` | URL path prefix. Set it to an empty value for a root domain. |
+| `ACA_OUT` | `docs` | Output folder. |
+| `ACA_AUTH_PROVIDER` | `supabase` | `local` builds a browser-only demo with no email. |
+
+## Flip to austincodingacademy.com (root domain)
+
+Do these in order. The site works at the old address until step 4.
+
+1. DNS (at the domain's DNS host): point `austincodingacademy.com` at GitHub Pages with four A records
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and `www` as a CNAME to `clofton.github.io`.
+2. Rebuild for the root and add the CNAME file:
+   ```
+   cd /workspace/austin-coding-academy-site
+   ACA_BASE= python3 build.py
+   echo austincodingacademy.com > docs/CNAME
+   git add -A && git commit -m "Serve from austincodingacademy.com" && git push origin main
+   ```
+   (`build.py` wipes `docs/`, so write the CNAME after the build, every time.)
+3. Pages custom domain, then HTTPS:
+   ```
+   gh api -X PUT repos/CLofton/austin-coding-academy/pages -f cname=austincodingacademy.com
+   gh api -X PUT repos/CLofton/austin-coding-academy/pages -F https_enforced=true   # once the certificate is ready
+   ```
+4. Supabase dashboard, Authentication > URL Configuration: set Site URL to `https://austincodingacademy.com` and add
+   `https://austincodingacademy.com/**` to Redirect URLs. Magic links return to the wrong place until this is done.
+5. Check: `NODE_PATH=<puppeteer-core dir> node tests/clickpath.js https://austincodingacademy.com/`
