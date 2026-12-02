@@ -15,13 +15,39 @@ ACA_CONTACT_EMAIL=you@example.com python3 build.py
 
 Commit `docs/` after building.
 
+## Course library
+
+`content/catalog.json` contains 240 original, project-led course guides across 12 tracks. Each has three outcomes, a guided project, and four lessons with an explanation, practice, and an observable completion check. The three flagship courses remain separate and retain their longer lessons, browser code runner, and starter downloads.
+
+The committed catalog is sufficient for normal builds. Regeneration is optional and resumable:
+
+```bash
+# Requires LM Studio on port 1235 with a model identified as qwen-local,
+# SCALEDOWN_API_KEY, and the Firecrawl research artifact described in the script.
+python3 scripts/generate_catalog.py --batch-size 4 --workers 4
+```
+
+The pipeline uses ScaleDown Compress for the Firecrawl research context, local Qwen for original drafts, and ScaleDown Extract-1 for constrained per-course structuring. Raw drafts and resumable batches stay in the ignored `.cache/catalog/` directory. Valid Qwen JSON is the recovery path if a ScaleDown extraction times out.
+
+## Verify
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+node --test tests/*.test.js
+bash tests/scan-banned.sh
+```
+
 ## Layout
 
 | Path | What |
 | --- | --- |
 | `content/python_lessons.py` | Python from zero lessons (9), with in-browser code boxes |
+| `content/catalog.json` | 240 generated course guides, tracks, projects, and lesson experiences |
+| `scripts/generate_catalog.py` | Resumable local Qwen + ScaleDown course-generation pipeline |
 | `content/projects/<slug>/` | Project sources (lesson, build guide, blueprint, starter zip), rebranded at build time |
+| `static/js/catalog.js` | Accessible catalog search and track, level, and experience filters |
 | `static/js/auth.js` | Sign-up, log-in, progress. Providers: `local` (browser storage, default) and `supabase` |
+| `static/js/account.js` | Progress-page course selection that scales to the full library |
 | `static/js/app.js` | Page wiring: forms, account page, lesson progress |
 | `static/js/runner.js` | In-browser Python (Pyodide from jsDelivr) |
 | `build.py` | Pages, scrubbing rules, starter-zip repack |

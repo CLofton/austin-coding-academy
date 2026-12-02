@@ -8,6 +8,7 @@ Output goes to ./docs (GitHub Pages serves it from main:/docs).
 """
 import html, io, json, os, re, shutil, sys, zipfile
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 OUT = Path(os.environ.get("ACA_OUT", ROOT / "docs"))
@@ -90,7 +91,7 @@ def page(title, body, active="", desc="", body_attrs="", scripts=("auth", "app")
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{BASE}{href}"{cur}>{label}</a>'
-    js = "".join(f'<script src="{BASE}/js/{s}.js"></script>' for s in ("config", "courses") + tuple(scripts))
+    js = "".join(f'<script src="{BASE}/js/{s}.js"></script>' for s in ("config", "courses", "account") + tuple(scripts))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(full_title)}</title><meta name="description" content="{esc(desc)}">
@@ -136,7 +137,7 @@ def project_lessons(order):
         })
     return out
 
-COURSES = [
+FLAGSHIP_COURSES = [
     {"id": "python", "title": "Python from zero", "level": "Start here",
      "blurb": "Write your first line of code today. It runs in your browser.",
      "lessons": PY_LESSONS, "kind": "python"},
@@ -147,6 +148,20 @@ COURSES = [
      "blurb": "Eight projects on keeping AI tools safe.",
      "lessons": project_lessons(SAFE_ORDER), "kind": "project"},
 ]
+
+CATALOG = json.loads((ROOT / "content" / "catalog.json").read_text(encoding="utf-8"))
+TRACKS = {t["id"]: t for t in CATALOG["tracks"]}
+GUIDE_COURSES = []
+for item in CATALOG["courses"]:
+    track = TRACKS[item["track"]]
+    GUIDE_COURSES.append({
+        **item,
+        "blurb": item["summary"],
+        "kind": "guide",
+        "track_title": track["title"],
+        "reference": track["reference"],
+    })
+COURSES = FLAGSHIP_COURSES + GUIDE_COURSES
 
 def zip_scrubbed(src: Path, dest: Path):
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -167,6 +182,11 @@ def lesson_page(course, idx):
     next_l = course["lessons"][idx + 1] if idx + 1 < n else None
     if course["kind"] == "python":
         content = l["body"].replace("{base}", BASE)
+    elif course["kind"] == "guide":
+        content = f"""<h2>The idea</h2><p>{esc(l["concept"])}</p>
+<section class="practice"><h2>Your turn</h2><p>{esc(l["practice"])}</p></section>
+<section class="check"><h2>Check your work</h2><p>{esc(l["check"])}</p></section>
+<p class="note">Course project: <a href="{BASE}/learn/{course["id"]}/#project">{esc(course["project"]["title"])}</a>. Use this lesson to move it forward.</p>"""
     else:
         parts = [f'<h2>The idea</h2>{l["lesson"]}', f'<h2>Build it</h2>{l["guide"]}']
         if l["show"]:
@@ -211,19 +231,73 @@ def course_page(c):
         f'<li data-lesson-row="{c["id"]}/{l["slug"]}"><a href="{BASE}/learn/{c["id"]}/{l["slug"]}/"><span class="n">{i + 1}</span><span><span class="t">{esc(l["title"])}</span><br><span class="s">{esc(l["summary"])}</span></span></a></li>'
         for i, l in enumerate(c["lessons"]))
     first = c["lessons"][0]["slug"]
+    details = ""
+    if c["kind"] == "guide":
+        outcomes = "".join(f"<li>{esc(x)}</li>" for x in c["outcomes"])
+        ref = c["reference"]
+        details = f"""<p class="meta">{esc(c["track_title"])} · {esc(c["level"])} · {esc(c["format"])} · About {c["minutes"]} minutes</p>
+<section class="course-brief"><h2>What you will be able to do</h2><ul>{outcomes}</ul></section>
+<section class="project-brief" id="project"><h2>Guided project</h2><h3>{esc(c["project"]["title"])}</h3><p>{esc(c["project"]["brief"])}</p><p><strong>Finish with:</strong> {esc(c["project"]["deliverable"])}</p></section>
+<p class="note">Keep exploring: <a href="{esc(ref["url"])}">{esc(ref["title"])}</a>.</p>"""
     body = f"""<div class="wrap narrow page"><p class="crumbs"><a href="{BASE}/courses/">Courses</a> / {esc(c["title"])}</p>
 <h1>{esc(c["title"])}</h1><p class="sub" style="font-size:1.1rem;color:var(--ink2)">{esc(c["blurb"])}</p>
 <div data-course-progress="{c["id"]}"></div>
 <p class="actions" style="margin:20px 0 28px"><a class="btn" href="{BASE}/learn/{c["id"]}/{first}/">Start lesson 1</a></p>
-<ol class="lessons">{rows}</ol></div>"""
+{details}<h2>Course lessons</h2><ol class="lessons">{rows}</ol></div>"""
     write(f'/learn/{c["id"]}/', page(c["title"], body, active="courses", desc=c["blurb"]))
 
-def course_cards():
+def course_cards(courses=None):
+    courses = FLAGSHIP_COURSES if courses is None else courses
     return '<ul class="cards">' + "".join(
         f'<li class="card"><span class="meta">{esc(c["level"])} · {len(c["lessons"])} lessons · Free</span><h3><a href="{BASE}/learn/{c["id"]}/">{esc(c["title"])}</a></h3><p>{esc(c["blurb"])}</p><div data-course-progress="{c["id"]}"></div><a class="go" href="{BASE}/learn/{c["id"]}/">See the lessons</a></li>'
-        for c in COURSES) + "</ul>"
+        for c in courses) + "</ul>"
+
+
+def guide_course_cards():
+    cards = []
+    for c in GUIDE_COURSES:
+        search = " ".join((c["title"], c["summary"], c["subject"], c["track_title"])).casefold()
+        cards.append(f'''<li class="card" data-course-card data-track="{esc(c["track"])}" data-level="{esc(c["level"])}" data-format="{esc(c["format"])}" data-search="{esc(search)}">
+<span class="meta">{esc(c["track_title"])} · {esc(c["level"])}</span><h3><a href="{BASE}/learn/{c["id"]}/">{esc(c["title"])}</a></h3>
+<p>{esc(c["blurb"])}</p><span class="meta">{esc(c["format"])} · About {c["minutes"]} min · 4 lessons</span>
+<div data-course-progress="{c["id"]}"></div><span class="go">Explore course</span></li>''')
+    return '<ul class="cards catalog-grid" id="catalog-grid">' + "".join(cards) + "</ul>"
+
+
+def catalog_page():
+    tracks = "".join(f'<option value="{esc(t["id"])}">{esc(t["title"])}</option>' for t in CATALOG["tracks"])
+    count = len(GUIDE_COURSES)
+    return f'''<div class="wrap page catalog-page"><h1>Free courses</h1>
+<p class="intro">Start with a guided path or choose your own direction. Every course is free, practical, and built around something you can finish.</p>
+<section class="flagship-paths"><h2>Start with a guided path</h2>{course_cards()}</section>
+<section class="course-library" aria-labelledby="library-title"><div class="library-head"><div><h2 id="library-title">Explore {count} course guides</h2>
+<p>Short, focused learning experiences with four lessons and a guided project.</p></div></div>
+<div class="catalog-controls" role="search" aria-label="Filter course guides">
+<label class="search-label" for="course-search">Search courses<input id="course-search" type="search" placeholder="Try Python, SQL, or design" autocomplete="off"></label>
+<button class="btn ghost small filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="advanced-filters">Filters</button>
+<div class="advanced-filters" id="advanced-filters">
+<label for="track-filter">Track<select id="track-filter"><option value="">All tracks</option>{tracks}</select></label>
+<label for="level-filter">Level<select id="level-filter"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+<label for="format-filter">Experience<select id="format-filter"><option value="">All experiences</option><option>Build</option><option>Lab</option><option>Challenge</option><option>Deep dive</option></select></label>
+<button class="btn ghost small" id="clear-filters" type="button">Clear filters</button></div></div>
+<p class="catalog-count" id="catalog-count" role="status" aria-live="polite">{count} course guides</p>
+{guide_course_cards()}<div class="no-results" id="no-results" hidden><h3>No courses match those filters.</h3><p>Try a broader search or clear a filter.</p></div>
+</section><p class="actions" style="margin-top:28px"><a class="btn hide-when-in" href="{BASE}/signup/">{CTA}</a></p></div>'''
 
 def build():
+    seen_course_ids = set()
+    for course in COURSES:
+        course_id = course["id"]
+        if course_id in seen_course_ids:
+            raise ValueError(f"Duplicate course ID: {course_id}")
+        seen_course_ids.add(course_id)
+
+    for track in CATALOG["tracks"]:
+        url = track["reference"]["url"]
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise ValueError(f"Track reference must be an absolute HTTPS URL with a hostname: {url}")
+
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
@@ -239,8 +313,8 @@ def build():
     total = sum(len(c["lessons"]) for c in COURSES)
     home = f"""<section class="hero"><div class="wrap narrow">
 <h1>Learn to code and build with AI.</h1>
-<p class="lede">Every lesson is free. Start with Python in your browser.</p>
-<p class="actions"><a class="btn" href="{BASE}/signup/">{CTA}</a></p>
+<p class="lede">Every lesson is free. Start with Python in your browser or explore {len(GUIDE_COURSES)} project-led course guides.</p>
+<p class="actions"><a class="btn" href="{BASE}/signup/">{CTA}</a><a class="btn ghost" href="{BASE}/courses/">Browse all courses</a></p>
 </div></section>
 <section class="band"><div class="wrap">
 <h2>How it works</h2>
@@ -256,9 +330,8 @@ def build():
 </div></section>"""
     write("/", page(NAME, home))
 
-    write("/courses/", page("Courses", f"""<div class="wrap page"><h1>Free courses</h1>
-<p class="intro">Every lesson is free. Take them in order, or jump to what you need.</p>
-{course_cards()}<p class="actions" style="margin-top:28px"><a class="btn hide-when-in" href="{BASE}/signup/">{CTA}</a></p></div>""", active="courses"))
+    write("/courses/", page("Courses", catalog_page(), active="courses", scripts=("auth", "app", "catalog"),
+          desc=f"Explore {len(GUIDE_COURSES)} free, project-led coding, AI, design, data, cloud, security, and product courses."))
 
     google = '<button type="button" class="btn google" hidden>Continue with Google</button><p class="or" hidden>or use your email</p>'
     write("/signup/", page("Sign up", f"""<div class="wrap narrow page"><h1>{CTA}</h1>
@@ -283,7 +356,7 @@ def build():
     write("/account/", page("My progress", f"""<div class="wrap page"><h1>My progress</h1><div id="account"><p>Loading...</p></div></div>"""))
 
     write("/about/", page("About", f"""<div class="wrap narrow page"><h1>About {BRAND_HTML}</h1>
-<p>{BRAND_HTML} is a free online school. You learn to code, then build with AI, in short lessons that run in your browser.</p>
+<p>{BRAND_HTML} is a free online school. You learn through short lessons, hands-on practice, and guided projects. Introductory Python lessons run directly in your browser.</p>
 <p class="note">Every example is made up for practice. Please keep real personal data out of your work too.</p>
 <p class="actions" style="margin-top:32px"><a class="btn hide-when-in" href="{BASE}/signup/">{CTA}</a></p></div>""", active="about"))
 

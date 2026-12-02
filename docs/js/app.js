@@ -73,7 +73,28 @@
 
     auth.loadProgress().then(function (prog) {
       // Checkmarks on course pages
-      $$("[data-lesson-row]").forEach(function (li) { if (prog[li.getAttribute("data-lesson-row")]) li.classList.add("done"); });
+      $$("[data-lesson-row]").forEach(function (li) {
+        var done = !!prog[li.getAttribute("data-lesson-row")];
+        li.classList.toggle("done", done);
+        var number = $(".n", li);
+        var status = $("[data-lesson-status]", li);
+        if (done) {
+          if (number) {
+            if (!number.hasAttribute("data-lesson-number")) number.setAttribute("data-lesson-number", number.textContent);
+            number.textContent = "✓";
+          }
+          if (!status) {
+            status = document.createElement("span");
+            status.className = "sr-only";
+            status.setAttribute("data-lesson-status", "");
+            status.textContent = "Completed";
+            $("a", li).appendChild(status);
+          }
+        } else {
+          if (number && number.hasAttribute("data-lesson-number")) number.textContent = number.getAttribute("data-lesson-number");
+          if (status) status.remove();
+        }
+      });
       $$("[data-course-progress]").forEach(function (el) {
         var c = COURSES.filter(function (x) { return x.id === el.getAttribute("data-course-progress"); })[0]; if (!c) return;
         var d = c.lessons.filter(function (l) { return prog[c.id + "/" + l.slug]; }).length;
@@ -116,9 +137,11 @@
         if (C.auth.provider !== "supabase") h += '<p class="note">Your progress is saved in this browser. Use the same browser to pick up where you left off.</p>';
         var go = last ? last.href : (next ? B + "/learn/" + next.course.id + "/" + next.lesson.slug + "/" : B + C.firstLesson);
         h += '<p><a class="btn" href="' + go + '">' + (last ? "Continue where you left off" : "Start lesson 1") + "</a></p>";
-        h += '<ul class="cards">';
-        COURSES.forEach(function (c) {
-          var d = c.lessons.filter(function (l) { return prog[c.id + "/" + l.slug]; }).length;
+        var accountCourses = ACAAccount.selectAccountCourses(COURSES, prog);
+        var hasStarted = accountCourses.some(function (c) { return ACAAccount.completedCount(c, prog) > 0; });
+        h += '<h2>' + (hasStarted ? 'Your courses' : 'Choose a starting point') + '</h2><ul class="cards">';
+        accountCourses.forEach(function (c) {
+          var d = ACAAccount.completedCount(c, prog);
           h += '<li class="card"><h3><a href="' + B + "/learn/" + c.id + '/">' + esc(c.title) + '</a></h3><div class="progressbar"><span style="width:' + Math.round(100 * d / c.lessons.length) + '%"></span></div><span class="meta">' + d + " of " + c.lessons.length + " done</span></li>";
         });
         h += '</ul><p style="margin-top:28px"><button class="btn ghost small" id="signout">Sign out</button></p>';
