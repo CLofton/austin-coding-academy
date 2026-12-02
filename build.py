@@ -10,7 +10,7 @@ import html, io, json, os, re, shutil, sys, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "docs"
+OUT = Path(os.environ.get("ACA_OUT", ROOT / "docs"))
 BASE = os.environ.get("ACA_BASE", "/austin-coding-academy").rstrip("/")
 CONTACT_EMAIL = os.environ.get("ACA_CONTACT_EMAIL", "hello.mindpress@agentmail.to")
 NAME = "AustIn Coding Academy"
@@ -94,8 +94,8 @@ def page(title, body, active="", desc="", body_attrs="", scripts=("auth", "app")
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(full_title)}</title><meta name="description" content="{esc(desc)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="{BASE}/css/site.css"></head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305060d' stroke='%2300f0ff' stroke-width='2'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='%2300f0ff' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#05060d"><link rel="preload" href="{BASE}/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{BASE}/css/site.css"></head>
 <body{body_attrs}><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="{BASE}/"><span class="mark" aria-hidden="true">ACA</span><span>{BRAND_HTML}</span></a>
@@ -228,6 +228,7 @@ def build():
     OUT.mkdir(parents=True)
     shutil.copytree(ROOT / "static" / "css", OUT / "css")
     shutil.copytree(ROOT / "static" / "js", OUT / "js")
+    shutil.copytree(ROOT / "static" / "fonts", OUT / "fonts")
     (OUT / ".nojekyll").write_text("")
     (OUT / "js" / "config.js").write_text(
         "window.ACA_CONFIG = " + json.dumps({"base": BASE, "firstLesson": FIRST_LESSON, "auth": AUTH}, indent=2) + ";\n")
@@ -237,7 +238,7 @@ def build():
     total = sum(len(c["lessons"]) for c in COURSES)
     home = f"""<section class="hero"><div class="wrap">
 <span class="free">100% free</span>
-<h1>Learn to code and build with AI.</h1>
+<h1 class="glitch" data-text="Learn to code and build with AI.">Learn to code and <span class="hl">build with AI.</span><span class="caret" aria-hidden="true"></span></h1>
 <p class="lede">Start with your first line of Python today. Then build real AI tools, one project at a time. Every lesson is free.</p>
 <div class="actions"><a class="btn" href="{BASE}/signup/">{CTA}</a><a class="btn ghost" href="{BASE}/courses/">See the courses</a></div>
 </div></section>
