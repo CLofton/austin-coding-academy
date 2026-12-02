@@ -41,7 +41,7 @@
         var next = safeNext(qs("next"));
         msg.className = "msg"; msg.textContent = "Creating your account...";
         auth.signUp({ name: name, email: email, next: next }).then(function (r) {
-          if (r.error) { msg.className = "msg err"; msg.textContent = r.error; return; }
+          if (r.error) { msg.className = "msg err"; msg.textContent = /rate limit/i.test(r.error) ? "Lots of people are signing up right now. Please wait a few minutes and try again." : r.error; return; }
           if (r.pending) { msg.className = "msg ok"; msg.textContent = "Check your email. Click the link and your first lesson opens."; return; }
           location.href = B + (next || C.firstLesson) + "?welcome=1";
         });
@@ -61,7 +61,7 @@
             msg.innerHTML = 'We could not find that email' + (C.auth.provider === "supabase" ? "" : " on this device") + '. <a href="' + B + '/signup/">Sign up free</a> to start.';
             return;
           }
-          if (r.error) { msg.className = "msg err"; msg.textContent = r.error; return; }
+          if (r.error) { msg.className = "msg err"; msg.textContent = /rate limit/i.test(r.error) ? "Lots of people are signing in right now. Please wait a few minutes and try again." : r.error; return; }
           if (r.pending) { msg.className = "msg ok"; msg.textContent = "Check your email for your sign-in link."; return; }
           var n = safeNext(qs("next")); location.href = n ? B + n : B + "/account/";
         });
