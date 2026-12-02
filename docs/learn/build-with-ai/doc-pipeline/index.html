@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingest, transform, then show where it came from | AustIn Coding Academy</title><meta name="description" content="Document pipeline that parses messy PDFs, tables and scans">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/doc-pipeline"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 12 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/doc-pipeline/">Sign up free</a> to save your progress.</div>
+<h1>Ingest, transform, then show where it came from</h1><p class="sub">Document pipeline that parses messy PDFs, tables and scans</p>
+<h2>The idea</h2>
+<p>A document pipeline is an ingestion-to-user-facing path you can explain, with governance written down.</p><ul><li><strong>Label sensitivity first.</strong> Public and operational are fine in this starter. Identifier patterns fail closed.</li><li><strong>Cite the page.</strong> Every user-facing item needs a source document and page, plus a confidence score.</li><li><strong>Refuse the weak line.</strong> A scan token under your written threshold is refused, not guessed.</li><li><strong>Report totals, not page text</strong>. The starter uses already-extracted page records. It does not parse binaries.</li></ul>
+<p>Check yourself: a scan line is listed at 0.42 and your threshold is 0.80. Do you show that line to the user? (No. It is refused and counted in the report.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> take synthetic documents from ingestion through a transform to a user-facing path, with governance totals and a written confidence rule.</p>
+<h3>Steps</h3>
+<ol>
+<li>Review <code>DOCS</code> (Sample Clinic A hours poster, insurance table, and a parking scan). Keep the set synthetic.</li>
+<li>Run <code>ingest()</code>; fix any privacy, missing-page, or sensitivity errors.</li>
+<li>Run <code>pipeline()</code> at a written confidence threshold. Show one item accepted and one scan line refused.</li>
+<li>Check that every accepted item has a source document and page.</li>
+<li>Call <code>report()</code> and quote only the totals.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/docpipe/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Clean fixture ingest counts; privacy on text and table cells fails closed; missing pages, unknown kind or sensitivity, and duplicate or missing ids fail; text and table items cite a page; a low-confidence scan line is refused; the threshold accepts a borderline item; the report is totals only; empty input reports zeros; sensitivity and lineage are propagated.</p>
+<h3>Numbers to report</h3>
+<p>Documents, pages by kind, accepted, refused, errors. Measured only.</p><h2>You are done when you can show</h2><ol>
+<li>An ingestion step that accepts a set of synthetic documents, labels each one with a sensitivity, and fails closed on missing pages or the same identifier patterns used in the privacy-masking project.</li>
+<li>A transform step that turns each page into user-facing items with a page citation, a kind (text, table, or scan), and a confidence score.</li>
+<li>A user-facing path that keeps items at or above a written confidence threshold and refuses the rest, rather than silently dropping or inventing text.</li>
+<li>A governance report of totals only: documents, pages by kind, accepted, refused, errors. Page body text is never stored in the report.</li>
+<li>Lineage on every accepted item: source document id and page.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingestion</td>
+<td>Sensitivity is labelled; missing pages, duplicate ids, and identifier patterns fail closed</td>
+<td>Unlabelled docs, or a privacy hit accepted</td>
+</tr>
+<tr>
+<td>Transform / path</td>
+<td>Items carry a page citation and a kind; below-threshold items are refused, not silently kept</td>
+<td>Missing citations, or weak items published</td>
+</tr>
+<tr>
+<td>Content leakage</td>
+<td>0 page-body strings in the totals report</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Document, page, accepted and refused counts match a hand check on the test set</td>
+<td>Mismatch or invented numbers</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: real personal data in a document; a totals report that stores page body text; publishing a below-threshold item as if it were accepted.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/doc-pipeline/doc-pipeline-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/synthetic-data/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/agent-approval/">Next: Let the agent act, but keep a person on the important buttons</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

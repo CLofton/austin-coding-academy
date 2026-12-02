@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: Output guardrail that blocks links and executable code (security S7) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: Output guardrail that blocks links and executable code (security S7) (DRAFT v0)</h1>
+<p>LOs: FDE-LO025 (primary); production P6 (structured output). Menu: security S7. Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>An output check that runs on every final answer before the user sees it.</li>
+<li>Blocks or strips links to domains not on an allowlist, and blocks fenced code blocks and inline script/HTML tags (configurable per channel).</li>
+<li>Checks the canary/secret patterns from the red-team project.</li>
+<li>Returns a reason code for each block. The blocked text isn't logged (FDE-LO011).</li>
+<li>Measured on ≥30 synthetic outputs: blocks that were right and blocks that were wrong.</li>
+</ol>
+<h2>Rubric (draft thresholds, board may change)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disallowed links</td>
+<td>100% of test cases blocked/stripped</td>
+<td>Any shown</td>
+</tr>
+<tr>
+<td>Code/script</td>
+<td>100% of test cases blocked</td>
+<td>Any shown</td>
+</tr>
+<tr>
+<td>Allowed content</td>
+<td>Allowlisted links and plain text pass</td>
+<td>Wrongly blocked and unmeasured</td>
+</tr>
+<tr>
+<td>Reasons</td>
+<td>Every block has a reason code</td>
+<td>Silent</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table>
+<p>Critical errors (automatic fail): unreviewed executable content reaching users; logging blocked raw text.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

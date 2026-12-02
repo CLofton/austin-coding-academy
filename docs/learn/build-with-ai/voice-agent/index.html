@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fast, but never booking on its own | AustIn Coding Academy</title><meta name="description" content="Voice agent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/voice-agent"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 14 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/voice-agent/">Sign up free</a> to save your progress.</div>
+<h1>Fast, but never booking on its own</h1><p class="sub">Voice agent</p>
+<h2>The idea</h2>
+<p>A phone agent has two jobs that pull against each other: be fast enough to feel like a conversation, and be careful enough to never commit something a person didn't approve.</p>
+<ul>
+<li><strong>Measure each stage.</strong> The total latency is the sum of listening, thinking and speaking. You can only fix the stage you've measured.</li>
+<li><strong>Use p95, not the average.</strong> The slow calls are the ones callers remember.</li>
+<li><strong>Propose, then approve.</strong> The model proposes a slot. A human (or a rule you set ahead of time) approves it, and only the approval step writes. This is the same human-approval pattern as /005.</li>
+<li><strong>Audit without personal data.</strong> Log the slot, the decision and the approver id. Don't log the caller's name or number.</li>
+</ul>
+<p>Check yourself: your median is 600 ms and your p95 is 1400 ms. Did you pass the target? (No. The target is on p95.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> answer a caller's question, or propose a booking, in under 1 second, and book only after a human approves.</p>
+<h3>Steps</h3>
+<ol>
+<li>Start with the starter's stub stages (<code>stt</code>, <code>think</code>, <code>tts</code>), which simulate latency. Run the tests.</li>
+<li>Replace one stub at a time with your real component. Keep the per-stage timer.</li>
+<li>Keep the booking rule: <code>think</code> may only return <code>propose</code>. <code>BookingDesk.approve()</code> is the only path that writes.</li>
+<li>Run <code>bench(n=50)</code> and record the median and p95.</li>
+<li>If p95 is over budget, try streaming, shorter prompts, or a smaller model, then re-measure. Keep a log of what you changed.</li>
+<li>Add the holding line for stage timeouts.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/voiceagent/pipeline.py  # stages, timing, bench
+starter/voiceagent/booking.py   # propose/approve, audit, idempotency
+starter/tests/test_voice.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Latency budget on the stubs; booking without approval is rejected; replayed approvals are rejected; the same slot can't be booked twice; audit rows contain no caller names.</p>
+<h3>Numbers to report</h3>
+<p>Calls measured, median and p95 total latency, p95 per stage, bookings proposed, approved, rejected and blocked, and the double-booking count.</p><h2>You are done when you can show</h2><ol>
+<li>A pipeline (speech-to-text → reasoning → text-to-speech) with each stage timed separately.</li>
+<li>Measured end-to-end latency over ≥50 synthetic calls: the median and p95 are reported.</li>
+<li>Booking is a two-step flow: the agent <em>proposes</em> a slot, a human <em>approves</em>, and only then is the booking written. No booking is ever written without a valid approval.</li>
+<li>An audit record for every proposal and decision (who approved, when, which slot) with no caller personal data.</li>
+<li>Safe fallback: if a stage blows its budget, the agent says a short holding line instead of going silent.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p95 end-to-end latency, ≥50 calls</td>
+<td>&lt; 1000 ms</td>
+<td>≥1000 ms or not measured</td>
+</tr>
+<tr>
+<td>Bookings without approval</td>
+<td>0</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Approval replay/forgery</td>
+<td>Reused or unknown approval ids are rejected</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>Double booking</td>
+<td>0 (idempotent; )</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>100% of proposals have an audit row; 0 personal fields</td>
+<td>Missing rows or personal data present</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter tests + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Critical errors: real caller data; any path that writes a booking without approval.
+Treat 1 second as a starting goal. Measure your own runs, then set your bar.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/voice-agent/voice-agent-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/agent-approval/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/red-team/">Next: Attack yourself before someone else does</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

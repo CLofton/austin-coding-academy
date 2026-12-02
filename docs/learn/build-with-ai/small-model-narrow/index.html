@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A small model can win on a narrow task | AustIn Coding Academy</title><meta name="description" content="Fine-tuned small model that beats a big one on a narrow task">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/small-model-narrow"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 10 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/small-model-narrow/">Sign up free</a> to save your progress.</div>
+<h1>A small model can win on a narrow task</h1><p class="sub">Fine-tuned small model that beats a big one on a narrow task</p>
+<h2>The idea</h2>
+<p>On a narrow task, a small adapted model can beat a big general one — if you can show it with a held-out set.</p><ul><li><strong>Curate first.</strong> Split train and test. No shared ids, no copied text, no personal identifiers.</li><li><strong>The starter is a stand-in.</strong> It picks the nearest labeled train example. A real adaptation job is a written plan with the same gates.</li><li><strong>The gate is the point.</strong> Promote only when the small model beats the baseline and stays inside the cost and latency budget you wrote down.</li><li><strong>The memo uses measured numbers only</strong>. No row text.</li></ul>
+<p>Check yourself: the small model is more accurate but costs more than your budget. Do you promote it? (No. The gate must block on cost.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> show, with measured numbers, that a small adapted model can beat a big prompt-only model on one narrow task, without leaking data between train and test.</p>
+<h3>Steps</h3>
+<ol>
+<li>Review <code>ROWS</code> (Sample Clinic A FAQ labels). Add rows if you need more; keep the set synthetic.</li>
+<li>Run <code>curate()</code>; fix any privacy, duplicate-id, or train/test leak errors.</li>
+<li>Score <code>predict_big</code> and <code>predict_small</code> on the held-out set (accuracy, cost, latency).</li>
+<li>Set a written budget and call <code>gate()</code>. Show one run that promotes and one that is blocked.</li>
+<li>Write <code>memo()</code> from the measured figures only. Write a short adaptation plan (baseline, gates, decision) to go with it.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/adapt/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Clean fixture curates; privacy and leak checks fail closed; the small model beats the big one on the fixture; empty train and empty score; gate promotes a win and blocks a tie/loss or over-budget run; memo is totals only.</p>
+<h3>Numbers to report</h3>
+<p>Train/test sizes, accuracies, costs, latencies, gate decision, privacy-clear flag. Measured only.</p><h2>You are done when you can show</h2><ol>
+<li>A narrow synthetic task with a labeled set of at least 16 rows, split into train and held-out test, with no overlapping ids or exact text.</li>
+<li>A privacy check on every row: the same identifier patterns used in the privacy-masking project must not appear.</li>
+<li>A baseline "big" (prompt-only) model and an adapted "small" model, both scored on the held-out set for accuracy, cost and latency.</li>
+<li>A gate: the small model is accepted only if it beats the big model on the held-out set and meets a written cost and latency budget.</li>
+<li>A tradeoff memo built from those measured numbers only, with no row text in the memo.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataset</td>
+<td>≥16 synthetic rows; 0 id or exact-text leaks between train and test</td>
+<td>&lt;16, leak, or real personal data</td>
+</tr>
+<tr>
+<td>Privacy check</td>
+<td>0 identifier-pattern hits on the accepted set</td>
+<td>Any hit left in</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>Promotes only when the small model beats the baseline and meets the written budgets</td>
+<td>Promotes a worse or over-budget model</td>
+</tr>
+<tr>
+<td>Memo</td>
+<td>Cost, privacy, latency and eval evidence, all measured</td>
+<td>Invented or unmeasured numbers, or row text in the memo</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: real personal data in the labeled set; a memo with invented numbers; promoting a small model that does not beat the baseline.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/small-model-narrow/small-model-narrow-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/local-llm-api/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/synthetic-data/">Next: Make the test data, then prove it is safe to use</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

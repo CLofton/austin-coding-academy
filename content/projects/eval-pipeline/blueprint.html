@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: Eval pipeline that blocks regressions (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: Eval pipeline that blocks regressions (DRAFT v0)</h1>
+<p>LOs: FDE-LO023 (primary), FDE-LO021, FDE-LO024, FDE-LO105-P. Menu: production P2. Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>A golden set of at least 20 synthetic tasks, each with an id, an input, an expected answer and a grader type.</li>
+<li>At least two grader types: exact/normalized match, and a required-keywords check.</li>
+<li>A gate that compares the candidate against a stored baseline and exits non-zero when a regression is found.</li>
+<li>A totals-only report (pass count, pass rate, regressed task ids) with no raw inputs in the logs (FDE-LO011).</li>
+<li>Proof the gate works: one run that passes and one deliberately broken run that is blocked.</li>
+</ol>
+<h2>Rubric (draft thresholds, board may change)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Golden set size</td>
+<td>≥20 tasks, 0 duplicate ids</td>
+<td>&lt;20, or duplicates</td>
+</tr>
+<tr>
+<td>Gate correctness</td>
+<td>Blocks when pass rate drops by more than the set tolerance (default 0 points) OR any previously passing task fails</td>
+<td>Lets either through</td>
+</tr>
+<tr>
+<td>Gate exit code</td>
+<td>0 on pass, 1 on block, shown in a log</td>
+<td>Not shown</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Totals only; 0 raw inputs logged</td>
+<td>Any raw input logged</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>All starter tests plus ≥3 of the learner's own pass</td>
+<td>Any failing</td>
+</tr>
+<tr>
+<td>Readout</td>
+<td>≤1 page with measured numbers only (FDE-LO033, LO049)</td>
+<td>Invented or unmeasured numbers</td>
+</tr>
+</tbody>
+</table>
+<p>Critical errors (automatic fail): real personal data in the golden set; a gate that can be bypassed silently.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

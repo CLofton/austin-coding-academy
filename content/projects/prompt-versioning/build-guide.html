@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Prompt versioning system with A/B testing (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Prompt versioning system with A/B testing (DRAFT v0)</h1>
+<p><strong>Goal:</strong> change a prompt only when a held-out eval says the new version is better, and be able to roll the change back.</p>
+<h2>Steps</h2>
+<ol>
+<li><code>register()</code> two prompt versions. Do not edit a version after it is stored.</li>
+<li><code>assign()</code> a batch of request ids across the two versions; show that the same id is stable.</li>
+<li><code>evaluate()</code> both versions on the same synthetic eval set.</li>
+<li><code>promote()</code> the winner (eval blocker must refuse a worse or tied candidate).</li>
+<li><code>rollback()</code> to the previous production version and print <code>report()</code> (ids and rates only).</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/pver/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Versions are immutable; assignment is stable and respects weights; eval pass rates are correct; first promote has no production yet; a better candidate promotes; a worse or tied candidate is blocked; rollback works; the report has no prompt text.</p>
+<h2>Numbers to report</h2>
+<p>Pass rate per version, failed task ids, production version, promote or block decision. Measured only.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

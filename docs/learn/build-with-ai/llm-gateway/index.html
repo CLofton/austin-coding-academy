@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick the cheapest model that still meets the clock | AustIn Coding Academy</title><meta name="description" content="LLM gateway that routes between models by cost and latency">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/llm-gateway"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 7 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/llm-gateway/">Sign up free</a> to save your progress.</div>
+<h1>Pick the cheapest model that still meets the clock</h1><p class="sub">LLM gateway that routes between models by cost and latency</p>
+<h2>The idea</h2>
+<p>A gateway is how you keep cost and latency under a rule you can explain.</p><ul><li><strong>Write the catalog down.</strong> Each model needs a cost and a listed latency, with the page and date you took them from.</li><li><strong>Cheapest that fits the budget wins.</strong> If two cost the same, pick the faster one.</li><li><strong>Name the rollback.</strong> When nothing fits, or a call fails or runs long, use that model. Do not fail open.</li><li><strong>Log totals, not words.</strong> Model, cost, latency, status. Never the prompt.</li></ul>
+<p>Check yourself: the cheap model is listed at 200 ms and your budget is 80 ms. Which model should the gateway pick? (The cheapest candidate at or under 80 ms, or the named rollback if none fit.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> route each call to the cheapest model that meets a latency budget, and fall back on a named rollback model when it does not.</p>
+<h3>Steps</h3>
+<ol>
+<li>Write the catalog in <code>CATALOG</code> (cost per 1k tokens, listed latency, role: candidate or rollback). Cite the price page and date.</li>
+<li>Set a latency budget and use <code>pick()</code> to choose a model.</li>
+<li>Send calls through <code>Gateway.call()</code>; show one in-budget success, one failure that rolls back, and one budget miss that uses rollback.</li>
+<li>Generate ≥50 synthetic requests; call <code>summary()</code> and report the numbers.</li>
+<li>Keep prompts and secrets out of the spans.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/gw/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Cheapest in-budget model wins; nothing in budget uses rollback; missing rollback raises; failed or over-budget calls roll back; in-budget success does not; content is never stored; cost math; empty summary; p95 on known data; per-model counts.</p>
+<h3>Numbers to report</h3>
+<p>Calls, cost, p95 latency, rollbacks, and calls per model. Measured only.</p><h2>You are done when you can show</h2><ol>
+<li>A written model catalog with cost and listed latency for each model (cite the price page and date; no hard-coded live prices).</li>
+<li>A router that picks the cheapest candidate whose listed latency is within the request budget.</li>
+<li>Explicit rollback: if no candidate meets the budget, or a chosen call fails or runs over budget, the gateway uses a named rollback model.</li>
+<li>Totals-only spans: model, tokens, cost, latency, status, rollback flag. Prompts, outputs and secrets are never stored.</li>
+<li>A report over ≥50 synthetic requests: calls per model, total cost, p95 latency, rollback count, and the written rollback rule.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Routing</td>
+<td>Cheapest in-budget candidate is chosen; ties go to the lower listed latency</td>
+<td>A costlier or over-budget candidate is chosen first</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Budget misses and failed/over-budget calls use the named rollback model</td>
+<td>No rollback, or rollback is not named</td>
+</tr>
+<tr>
+<td>Content leakage</td>
+<td>0 prompt/output/secret strings stored</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Calls, cost, p95, rollback count match a hand check on the test set</td>
+<td>Mismatch or invented numbers</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: storing raw prompts, outputs or keys; cost numbers with no written price table; a silent path that skips the named rollback.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/llm-gateway/llm-gateway-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/semantic-cache/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/observability/">Next: You can&#x27;t fix what you can&#x27;t see</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

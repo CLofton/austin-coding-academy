@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why a demo isn&#x27;t a release | AustIn Coding Academy</title><meta name="description" content="Eval pipeline">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/eval-pipeline"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 5 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/eval-pipeline/">Sign up free</a> to save your progress.</div>
+<h1>Why a demo isn&#x27;t a release</h1><p class="sub">Eval pipeline</p>
+<h2>The idea</h2>
+<p>A demo shows a model can answer once. A release needs evidence it still answers correctly after every change. That evidence is an eval pipeline: a fixed set of tasks with known good answers, graders that score them the same way every time, and a gate that stops a deploy when results get worse.</p>
+<p>Key ideas:</p><ul><li><strong>Golden set:</strong> small, synthetic, versioned. Add a task every time you find a new failure.</li><li><strong>Graders:</strong> start with deterministic graders. Model-as-judge has limits, and safety-critical judgments need a human.</li><li><strong>Regression ≠ lower average.</strong> One previously passing task that now fails is a regression even if the average holds steady.</li><li><strong>Totals-only reporting:</strong> report counts and ids, never raw inputs.</li></ul>
+<p>Check yourself: if the pass rate goes from 90% to 90% but task 7 now fails, should the gate block? (Yes.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> every change to a prompt or model runs against a golden set and is blocked if it regresses.</p>
+<h3>Steps</h3>
+<ol>
+<li>Write <code>data/golden.jsonl</code> (synthetic, ≥20 rows): <code>{"id","input","expected","grader"}</code>.</li>
+<li>Implement graders in <code>evalpipe/graders.py</code> (<code>exact</code>, <code>keywords</code>).</li>
+<li>Implement <code>run_suite(tasks, system_fn)</code> → per-task pass/fail.</li>
+<li>Implement <code>gate(baseline, candidate, tolerance)</code> → <code>(ok, regressed_ids)</code>.</li>
+<li>Save the baseline results as JSON. The CLI exits with code 1 when the gate blocks.</li>
+<li>Wire it in as a pre-deploy step (any CI or a shell script).</li>
+<li>Break your system on purpose and show the gate blocking it.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/
+  evalpipe/graders.py   # graders
+  evalpipe/runner.py    # run_suite, gate, report
+  data/golden.jsonl     # 5 synthetic examples; extend to ≥20
+  tests/test_evalpipe.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Unit tests for each grader; a gate test for a pass-rate drop; a gate test for a single-task regression at the same pass rate; a report test that checks no inputs leak into it.</p>
+<h3>Numbers to report</h3>
+<p>Golden set size, baseline pass rate, candidate pass rate, number of regressed tasks, gate decision, and suite runtime (measured).</p><h2>You are done when you can show</h2><ol>
+<li>A golden set of at least 20 synthetic tasks, each with an id, an input, an expected answer and a grader type.</li>
+<li>At least two grader types: exact/normalized match, and a required-keywords check.</li>
+<li>A gate that compares the candidate against a stored baseline and exits non-zero when a regression is found.</li>
+<li>A totals-only report (pass count, pass rate, regressed task ids) with no raw inputs in the logs.</li>
+<li>Proof the gate works: one run that passes and one deliberately broken run that is blocked.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Golden set size</td>
+<td>≥20 tasks, 0 duplicate ids</td>
+<td>&lt;20, or duplicates</td>
+</tr>
+<tr>
+<td>Gate correctness</td>
+<td>Blocks when pass rate drops by more than the set tolerance (default 0 points) OR any previously passing task fails</td>
+<td>Lets either through</td>
+</tr>
+<tr>
+<td>Gate exit code</td>
+<td>0 on pass, 1 on block, shown in a log</td>
+<td>Not shown</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Totals only; 0 raw inputs logged</td>
+<td>Any raw input logged</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>All starter tests plus ≥3 of the learner's own pass</td>
+<td>Any failing</td>
+</tr>
+<tr>
+<td>Readout</td>
+<td>≤1 page with measured numbers only</td>
+<td>Invented or unmeasured numbers</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: real personal data in the golden set; a gate that can be bypassed silently.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/eval-pipeline/eval-pipeline-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/prompt-versioning/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/semantic-cache/">Next: Don&#x27;t pay twice for the same question</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

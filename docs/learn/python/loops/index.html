@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repeat work with loops | AustIn Coding Academy</title><meta name="description" content="Let the computer do the same step many times.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="python/loops"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/python/">Python from zero</a> / Lesson 4 of 9</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/python/loops/">Sign up free</a> to save your progress.</div>
+<h1>Repeat work with loops</h1><p class="sub">Let the computer do the same step many times.</p>
+
+<p>A loop repeats code. A <code>for</code> loop runs once for each item you give it.</p>
+<div class="runner"><textarea>for fruit in ["apple", "banana", "cherry"]:
+    print(fruit)</textarea></div>
+
+<h2>Count with range</h2>
+<p><code>range(5)</code> gives the numbers 0, 1, 2, 3, 4. It stops just before 5.</p>
+<div class="runner"><textarea>for n in range(5):
+    print(n)</textarea></div>
+<p><code>range(1, 6)</code> starts at 1 and stops before 6.</p>
+
+<h2>Keep a running total</h2>
+<div class="runner" data-expect="15"><textarea>total = 0
+for n in range(1, 6):
+    total = total + n
+print(total)</textarea></div>
+
+<h2>while loops</h2>
+<p>A <code>while</code> loop repeats as long as its test is true. Make sure the test turns false at some point, or it runs forever.</p>
+<div class="runner"><textarea>countdown = 3
+while countdown > 0:
+    print(countdown)
+    countdown = countdown - 1
+print("Liftoff!")</textarea></div>
+
+<div class="check">
+<h3>Check yourself</h3>
+<p>Print the numbers 1 to 3, one per line.</p>
+<div class="runner" data-expect="1
+2
+3"><textarea>for n in range(0, 0):
+    print(n)</textarea></div>
+</div>
+
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/python/decisions/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/python/lists-and-dicts/">Next: Group data with lists and dictionaries</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script><script src="/austin-coding-academy/js/runner.js"></script></body></html>

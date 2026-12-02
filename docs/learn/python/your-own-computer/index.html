@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up Python on your own computer | AustIn Coding Academy</title><meta name="description" content="Install Python, run a file, and get ready for real projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="python/your-own-computer"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/python/">Python from zero</a> / Lesson 9 of 9</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/python/your-own-computer/">Sign up free</a> to save your progress.</div>
+<h1>Set up Python on your own computer</h1><p class="sub">Install Python, run a file, and get ready for real projects.</p>
+
+<p>The browser is a great place to start. Real projects run on your own computer. This lesson gets you set up.</p>
+
+<h2>1. Install Python</h2>
+<p>Go to <a href="https://www.python.org/downloads/" rel="noopener">python.org/downloads</a> and install the latest Python 3. On Windows, tick <strong>Add Python to PATH</strong> during install.</p>
+
+<h2>2. Open a terminal</h2>
+<ul>
+<li><strong>Mac:</strong> open the Terminal app.</li>
+<li><strong>Windows:</strong> open PowerShell.</li>
+<li><strong>Linux:</strong> open your terminal.</li>
+</ul>
+<p>Type this and press Enter. You should see a version number.</p>
+<pre><code>python3 --version</code></pre>
+<p>On Windows, use <code>python --version</code>.</p>
+
+<h2>3. Get a code editor</h2>
+<p><a href="https://code.visualstudio.com/" rel="noopener">Visual Studio Code</a> is free and works on every computer.</p>
+
+<h2>4. Run a file</h2>
+<p>Make a folder called <code>coding</code>. Inside it, save a file called <code>hello.py</code> with this line:</p>
+<pre><code>print("Hello from my own computer!")</code></pre>
+<p>In the terminal, go to that folder and run it:</p>
+<pre><code>cd coding
+python3 hello.py</code></pre>
+
+<h2>5. Keep secrets out of your code</h2>
+<p>AI projects use API keys. Treat a key like a password. Keep it in an environment variable, and never paste it into a file you share.</p>
+<pre><code>export MY_API_KEY="paste-key-here"   # Mac and Linux
+python3 -c "import os; print('key is set' if os.environ.get('MY_API_KEY') else 'no key')"</code></pre>
+
+<h2>6. Run the project tests</h2>
+<p>Every AustIn Coding Academy project comes with a starter folder and tests. After you unzip one, run:</p>
+<pre><code>python3 -m unittest discover -s tests -v</code></pre>
+<p>Green means pass. Red means the test found something to fix.</p>
+
+<div class="check">
+<h3>You're ready</h3>
+<p>You can now write and run Python. Next, build real AI tools in <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a>.</p>
+</div>
+
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/python/json-and-apis/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/">Next course: Build with AI</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script><script src="/austin-coding-academy/js/runner.js"></script></body></html>

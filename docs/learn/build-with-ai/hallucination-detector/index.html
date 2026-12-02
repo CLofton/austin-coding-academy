@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every sentence needs a source | AustIn Coding Academy</title><meta name="description" content="Hallucination detector">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/hallucination-detector"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 3 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/hallucination-detector/">Sign up free</a> to save your progress.</div>
+<h1>Every sentence needs a source</h1><p class="sub">Hallucination detector</p>
+<h2>The idea</h2>
+<p>A model can write a fluent sentence the documents never said. A detector checks each claim against the sources the answer cited.</p><ul><li><strong>Split, then check.</strong> Score one claim at a time, not the whole answer.</li><li><strong>Numbers and names are hard facts.</strong> If "30 days" becomes "60 days", word overlap still looks high. So check numbers exactly.</li><li><strong>Measure both errors.</strong> Precision: how many flags were real. Recall: how many real problems were caught.</li><li><strong>Escalate to a human.</strong> An automatic judge has limits. Safety-critical claims go to a person.
+Check yourself: source says "open 9 to 5"; answer says "open 9 to 6". Is the overlap high? Is it supported? (Yes; No.)</li></ul><h2>Build it</h2>
+<p><strong>Goal:</strong> catch claims in an answer that the cited sources don't support, before the user sees them.</p>
+<h3>Steps</h3>
+<ol>
+<li><code>split_claims(answer)</code> → sentences.</li>
+<li><code>support(claim, sources)</code> → token-overlap score + an exact check on numbers and capitalized names.</li>
+<li><code>check(answer, sources, threshold)</code> → per-claim labels + <code>blocked</code> flag.</li>
+<li>Build ≥30 labelled synthetic claims; measure precision and recall; tune the threshold; record each run.</li>
+<li>Optional: add an entailment model as a second opinion. Keep the number check, and keep human review for safety-critical claims.</li>
+</ol>
+<h3>Starter</h3>
+<p><code>starter/halu/detector.py</code>, <code>starter/tests/test_halu.py</code>. Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Numbers to report</h3>
+<p>Claims labelled, precision and recall (unsupported), the threshold used, and the share of answers blocked.</p><h2>You are done when you can show</h2><ol>
+<li>The answer is split into claims (sentences at minimum).</li>
+<li>Every claim is scored against the cited sources and labelled supported or unsupported.</li>
+<li>Numbers and names in a claim must appear in the source, or the claim is flagged.</li>
+<li>A labelled set of ≥30 synthetic claims (mixed supported/unsupported); precision and recall are reported for "unsupported".</li>
+<li>A policy: flagged answers are blocked or sent to human review. Model-as-judge is never the final word on safety-critical claims.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Labelled set</td>
+<td>≥30 claims, both classes present</td>
+<td>Fewer, or a single class</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Precision and recall for "unsupported", measured</td>
+<td>Not measured</td>
+</tr>
+<tr>
+<td>Number/name check</td>
+<td>100% of starter cases with a changed number are flagged</td>
+<td>Any miss</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td>Flagged answers never reach the user unreviewed</td>
+<td>They do</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+<tr>
+<td>Set your own target for precision and recall after your first measured runs.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/hallucination-detector/hallucination-detector-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/rag-cited/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/prompt-versioning/">Next: A prompt is not production until it beats the last one</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: You can&#x27;t fix what you can&#x27;t see (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: You can't fix what you can't see (DRAFT v0)</h1>
+<p>In production, three questions come up every week: how much is this costing, how slow is it, and how often does it break? A trace answers them call by call.
+- <strong>Spans, not logs of text.</strong> Record numbers about a call, not the call's words. That's what keeps logs safe (FDE-LO011).
+- <strong>p95 beats the average</strong> for latency, the same as in the voice-agent project.
+- <strong>Error budget:</strong> decide in advance how many failures are acceptable, and alert when you go over.
+- <strong>Cost needs a source.</strong> Prices change. Write down where yours came from.</p>
+<p>Check yourself: your average latency is fine but p95 doubled this week. Is something wrong? (Likely yes. Slow calls are hiding behind the average.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

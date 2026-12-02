@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store values in variables | AustIn Coding Academy</title><meta name="description" content="Give a value a name so you can use it again.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="python/variables"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/python/">Python from zero</a> / Lesson 2 of 9</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/python/variables/">Sign up free</a> to save your progress.</div>
+<h1>Store values in variables</h1><p class="sub">Give a value a name so you can use it again.</p>
+
+<p>A variable is a name for a value. You make one with <code>=</code>.</p>
+<div class="runner"><textarea>city = "Austin"
+year = 2026
+print(city)
+print(year)</textarea></div>
+
+<h2>Four kinds of values</h2>
+<ul>
+<li><strong>Text</strong> (a string): <code>"Austin"</code></li>
+<li><strong>Whole numbers</strong> (an int): <code>42</code></li>
+<li><strong>Decimals</strong> (a float): <code>3.5</code></li>
+<li><strong>True or False</strong> (a bool): <code>True</code></li>
+</ul>
+<p><code>type()</code> tells you which kind you have.</p>
+<div class="runner"><textarea>print(type("Austin"))
+print(type(42))
+print(type(3.5))
+print(type(True))</textarea></div>
+
+<h2>Put values into a sentence</h2>
+<p>Put an <code>f</code> before the quotes. Then put a variable inside curly braces.</p>
+<div class="runner" data-expect="Maya is 30 years old."><textarea>name = "Maya"
+age = 30
+print(f"{name} is {age} years old.")</textarea></div>
+
+<h2>Change a value</h2>
+<p>A variable can change. The newest value wins.</p>
+<div class="runner" data-expect="3"><textarea>score = 1
+score = score + 2
+print(score)</textarea></div>
+
+<div class="check">
+<h3>Check yourself</h3>
+<p>Set <code>price</code> to 4 and <code>count</code> to 3. Print the total. It should print <code>12</code>.</p>
+<div class="runner" data-expect="12"><textarea>price = 0
+count = 0
+print(price * count)</textarea></div>
+</div>
+
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/python/first-program/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/python/decisions/">Next: Make decisions with if</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script><script src="/austin-coding-academy/js/runner.js"></script></body></html>

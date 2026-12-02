@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Local LLM deployed on your own GPU with an API (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Local LLM deployed on your own GPU with an API (DRAFT v0)</h1>
+<p><strong>Goal:</strong> document a private-network local model API you could deploy without embedding secrets, and show totals from a stand-in service.</p>
+<h2>Steps</h2>
+<ol>
+<li>Review <code>SPEC</code> and <code>CONTAINERFILE</code>. Keep secrets as <code>env:</code> references and the bind host private.</li>
+<li>Run <code>validate_checklist()</code> and <code>environment_sketch()</code>. Show one clean pass and one failure (public bind or a literal secret).</li>
+<li>Start <code>LocalModelAPI</code> on the clean spec. Call it with one hours question. Confirm the span has no prompt text.</li>
+<li>Show a ready health check and a not-ready one (unloaded stand-in).</li>
+<li>Call <code>summary()</code> and report the totals.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/localapi/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Loopback and private binds pass; wildcard and public binds fail; a clean spec and container file pass; a literal secret in the checklist or container file fails; missing or same-as-current rollback fails; a remote model path fails; invalid spec raises on API init; calls store totals not content; health ready and not-ready; empty and filled summaries.</p>
+<h2>Numbers to report</h2>
+<p>Calls, errors, tokens in, tokens out, and the checklist decision. Measured only.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

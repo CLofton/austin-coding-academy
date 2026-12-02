@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Draw the map before you build the road (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Draw the map before you build the road (DRAFT v0)</h1>
+<p>A threat model is a map of where data comes from, where it goes, and who can trigger what.
+- <strong>Untrusted inputs</strong> include any text from outside: emails, web pages, uploaded files, and tool results.
+- <strong>Privileged sinks</strong> are actions with consequences: writing records, sending messages, paying.
+- <strong>Every path between them</strong> is a possible injection route, even when it passes through the model.
+- <strong>Name the mitigation, or write Open.</strong> An honest gap beats a hidden one.</p>
+<p>Check yourself: an email is summarized by the model, and the summary decides which CRM field to update. Is that an attack path? (Yes. Email → model → CRM write.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: Synthetic data generator for training and testing (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: Synthetic data generator for training and testing (DRAFT v0)</h1>
+<p>LOs: FDE-LO102-P (primary), FDE-LO023, FDE-LO011. Menu: production P15 (stretch). Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>A generator that fills written templates from a closed synthetic lexicon and emits a labelled set of a requested size, deterministically from a seed (FDE-LO102-P).</li>
+<li>A privacy check on every generated row using the same identifier patterns as the privacy-masking project, failing closed on a hit.</li>
+<li>A leakage check against a frozen golden eval set: no shared ids and no exact text (FDE-LO102-P).</li>
+<li>An eval harness on that golden set with pass/fail graders, and a release gate that blocks a regression in pass rate (FDE-LO023).</li>
+<li>A totals-only report: generated count, curation flags, eval n, pass rate. Row text is never stored in the report (FDE-LO011).</li>
+</ol>
+<h2>Rubric (draft thresholds, board may change)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generation</td>
+<td>Requested size, deterministic seed, labels from the written templates</td>
+<td>Undersized set, or non-repeatable output</td>
+</tr>
+<tr>
+<td>Privacy / leakage</td>
+<td>0 identifier-pattern hits; 0 id or exact-text leaks into the golden set</td>
+<td>Any hit or leak left in</td>
+</tr>
+<tr>
+<td>Eval gate</td>
+<td>Harness scores the golden set; a lower pass rate is blocked</td>
+<td>No graders, or a regression is released</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Counts and pass rate match a hand check; no row text</td>
+<td>Mismatch, invented numbers, or row text in the report</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table>
+<p>Critical errors (automatic fail): real personal data in the generated set; a leak into the golden set; releasing a regressing eval; a report that stores row text.</p>
+<p>Missing: No existing LO covers generating synthetic data (board: P15 is stretch, no new LO). The starter fills written templates from a closed lexicon. It is not a trained generator or a live model run.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

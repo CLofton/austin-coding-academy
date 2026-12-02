@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run the model on a network you can explain | AustIn Coding Academy</title><meta name="description" content="Local LLM deployed on your own GPU with an API">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/local-llm-api"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 9 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/local-llm-api/">Sign up free</a> to save your progress.</div>
+<h1>Run the model on a network you can explain</h1><p class="sub">Local LLM deployed on your own GPU with an API</p>
+<h2>The idea</h2>
+<p>A local model API still needs an on-prem or VPC checklist with no secrets in the file.</p><ul><li><strong>Bind privately.</strong> The starter refuses a public or wildcard address.</li><li><strong>Parameterize secrets.</strong> Use <code>env:</code> references. A literal key in the checklist or container file fails.</li><li><strong>Name the rollback image.</strong> A deploy you cannot roll back is not ready.</li><li><strong>Log totals, not words</strong>. The starter is a stand-in. It is not a live GPU server.</li></ul>
+<p>Check yourself: your container file has <code>ENV API_KEY=sk-live-example</code>. Does the checklist pass? (No. Secrets must be env references, not literals.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> document a private-network local model API you could deploy without embedding secrets, and show totals from a stand-in service.</p>
+<h3>Steps</h3>
+<ol>
+<li>Review <code>SPEC</code> and <code>CONTAINERFILE</code>. Keep secrets as <code>env:</code> references and the bind host private.</li>
+<li>Run <code>validate_checklist()</code> and <code>environment_sketch()</code>. Show one clean pass and one failure (public bind or a literal secret).</li>
+<li>Start <code>LocalModelAPI</code> on the clean spec. Call it with one hours question. Confirm the span has no prompt text.</li>
+<li>Show a ready health check and a not-ready one (unloaded stand-in).</li>
+<li>Call <code>summary()</code> and report the totals.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/localapi/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Loopback and private binds pass; wildcard and public binds fail; a clean spec and container file pass; a literal secret in the checklist or container file fails; missing or same-as-current rollback fails; a remote model path fails; invalid spec raises on API init; calls store totals not content; health ready and not-ready; empty and filled summaries.</p>
+<h3>Numbers to report</h3>
+<p>Calls, errors, tokens in, tokens out, and the checklist decision. Measured only.</p><h2>You are done when you can show</h2><ol>
+<li>A written on-prem or VPC deploy checklist for a local model API: private bind address, parameterized secrets, a local model path, and a named rollback image, with no secrets in the checklist or the container file.</li>
+<li>A private-network environment sketch that names the bind host, network, image, rollback image, and model path.</li>
+<li>The checklist fails closed on a public or wildcard bind, a literal secret, a remote model path, or a missing rollback image.</li>
+<li>A local API stand-in that answers a narrow synthetic task and records totals only: status, latency, tokens in/out, bind host. Prompts, outputs and secrets are never stored.</li>
+<li>A health check that is ready only when the stand-in is loaded, and a summary of calls, errors, and token totals.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checklist</td>
+<td>Private bind, env: secret refs, local model path, named rollback; container file has no literal secrets</td>
+<td>Public bind, a literal secret, a remote path, or no named rollback</td>
+</tr>
+<tr>
+<td>Sketch</td>
+<td>Bind host, network, image, rollback and path are written down</td>
+<td>Missing fields, or secrets in the sketch</td>
+</tr>
+<tr>
+<td>Content leakage</td>
+<td>0 prompt/output/secret strings stored in spans</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Health / summary</td>
+<td>Ready only when loaded; call, error and token counts match a hand check</td>
+<td>Mismatch, or ready when unloaded</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: a secret or key in the checklist or container file; binding the API on a public address; logging a prompt, output or key.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/local-llm-api/local-llm-api-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/observability/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/small-model-narrow/">Next: A small model can win on a narrow task</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

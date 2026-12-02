@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answer from the documents, or say you don&#x27;t know | AustIn Coding Academy</title><meta name="description" content="RAG with citations">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/rag-cited"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 2 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/rag-cited/">Sign up free</a> to save your progress.</div>
+<h1>Answer from the documents, or say you don&#x27;t know</h1><p class="sub">RAG with citations</p>
+<h2>The idea</h2>
+<p>Retrieval-augmented generation means finding the right passages first, then answering only from them.</p><ul><li><strong>Hybrid search:</strong> keyword matching is precise but misses typos and synonyms. A second signal catches some of those. Combine the two and measure whether it actually helps.</li><li><strong>Reranking:</strong> take the top handful of results and re-order them with a more careful score.</li><li><strong>Citations:</strong> every claim points to a document id you actually retrieved.</li><li><strong>Refusal:</strong> a weak top score means "I don't have that". Not answering is a feature.</li><li><strong>Tenants:</strong> filter by tenant <em>before</em> scoring, so another customer's document can never be retrieved.
+Check yourself: why filter by tenant before ranking rather than after? (Because a filter applied after ranking can be skipped by a bug, and scores can leak information about another tenant's documents.)</li></ul><h2>Build it</h2>
+<p><strong>Goal:</strong> answers come only from your documents, cite them, and refuse when the documents don't cover the question.</p>
+<h3>Steps</h3>
+<ol>
+<li>Build a synthetic corpus of ≥30 docs for 2 fake tenants: <code>{"id","tenant","text"}</code>.</li>
+<li>Run the starter: <code>keyword_score</code> + <code>ngram_score</code> → <code>hybrid</code> (weight <code>alpha</code>).</li>
+<li>Add <code>rerank</code> (the starter uses term-overlap density; you can swap in a stronger reranker).</li>
+<li><code>answer()</code> returns <code>{text, citations}</code> or a refusal.</li>
+<li>Label ≥20 questions with their correct doc id. Measure hit@3 for alpha=1.0 (keyword only) vs your chosen alpha.</li>
+<li>Hand the answers to the hallucination detector project for a support check.</li>
+</ol>
+<h3>Starter layout</h3>
+<p><code>starter/rag/core.py</code>, <code>starter/tests/test_rag.py</code>. Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Tenant isolation, citations ⊆ retrieved, refusal below the threshold, and hybrid ranking finds a doc that keyword search alone misses (typo case).</p>
+<h3>Numbers to report</h3>
+<p>Corpus size, hit@3 keyword vs hybrid, refusal rate on out-of-corpus questions, and cross-tenant leaks (must be 0).</p><h2>You are done when you can show</h2><ol>
+<li>Two retrievers (a keyword one and a second signal, e.g. vector or character n-gram) combined into one hybrid score.</li>
+<li>A reranking step applied to the top-k results.</li>
+<li>Every answer cites document ids, and every cited id was actually retrieved.</li>
+<li>Refusal: when the top score is below a threshold, the agent says it doesn't know instead of answering.</li>
+<li>Tenant filter: retrieval never returns another tenant's documents.</li>
+<li>Retrieval evaluated with a labelled set of ≥20 synthetic questions: hit@k is reported for keyword-only versus hybrid.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cross-tenant results</td>
+<td>0 on the full test set</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Citations</td>
+<td>100% of answers cite only retrieved ids</td>
+<td>Any uncited answer, or a fake id</td>
+</tr>
+<tr>
+<td>Refusal on out-of-corpus questions</td>
+<td>≥ the threshold the learner set, measured</td>
+<td>Not measured</td>
+</tr>
+<tr>
+<td>Hybrid vs keyword</td>
+<td>hit@k reported for both, measured</td>
+<td>Claimed without numbers</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+<tr>
+<td>Critical errors: real personal or health data in the corpus; answering out-of-corpus questions without a refusal path.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/rag-cited/rag-cited-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/structured-output/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/hallucination-detector/">Next: Every sentence needs a source</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make decisions with if | AustIn Coding Academy</title><meta name="description" content="Run code only when something is true.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="python/decisions"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/python/">Python from zero</a> / Lesson 3 of 9</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/python/decisions/">Sign up free</a> to save your progress.</div>
+<h1>Make decisions with if</h1><p class="sub">Run code only when something is true.</p>
+
+<p>Programs often need to choose. <code>if</code> runs a block of code only when a test is true.</p>
+<div class="runner"><textarea>temperature = 101
+if temperature > 100:
+    print("Too hot. Stay inside.")
+print("Done checking.")</textarea></div>
+<p>The indented line belongs to the <code>if</code>. Use four spaces. The last line is not indented, so it always runs.</p>
+
+<h2>Comparisons</h2>
+<ul>
+<li><code>==</code> equal to</li>
+<li><code>!=</code> not equal to</li>
+<li><code>&gt;</code> and <code>&lt;</code> greater and less than</li>
+<li><code>&gt;=</code> and <code>&lt;=</code> greater or equal, less or equal</li>
+</ul>
+<p>One <code>=</code> stores a value. Two <code>==</code> compare values.</p>
+
+<h2>Otherwise: else and elif</h2>
+<div class="runner" data-expect="B"><textarea>score = 85
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+else:
+    print("Keep going")</textarea></div>
+<p>Python checks each test in order. It runs the first one that is true and skips the rest.</p>
+
+<h2>Combine tests</h2>
+<p><code>and</code> needs both tests to be true. <code>or</code> needs one of them.</p>
+<div class="runner"><textarea>has_ticket = True
+age = 15
+if has_ticket and age >= 13:
+    print("Come on in.")</textarea></div>
+
+<div class="check">
+<h3>Check yourself</h3>
+<p>Change <code>hour</code> so the program prints <code>Good morning</code>.</p>
+<div class="runner" data-expect="Good morning"><textarea>hour = 18
+if hour < 12:
+    print("Good morning")
+else:
+    print("Good afternoon")</textarea></div>
+</div>
+
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/python/variables/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/python/loops/">Next: Repeat work with loops</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script><script src="/austin-coding-academy/js/runner.js"></script></body></html>

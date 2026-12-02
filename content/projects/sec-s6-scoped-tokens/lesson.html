@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Give the agent a key card, not your password (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Give the agent a key card, not your password (DRAFT v0)</h1>
+<p>An agent working for someone should carry a pass that opens only certain doors, for a short time.
+- <strong>Scopes:</strong> list exactly what the token allows.
+- <strong>Expiry:</strong> minutes, not months.
+- <strong>Signatures:</strong> the server can tell if a token was changed. Compare signatures in constant time.
+- <strong>Write access needs a person.</strong> Issuing a write scope is itself an approval step.</p>
+<p>Check yourself: a token says <code>scope: calendar:read</code> and the agent tries to create an event. What happens? (Rejected: out of scope.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

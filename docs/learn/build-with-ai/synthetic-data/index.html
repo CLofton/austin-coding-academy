@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make the test data, then prove it is safe to use | AustIn Coding Academy</title><meta name="description" content="Synthetic data generator for training and testing">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/synthetic-data"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 11 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/synthetic-data/">Sign up free</a> to save your progress.</div>
+<h1>Make the test data, then prove it is safe to use</h1><p class="sub">Synthetic data generator for training and testing</p>
+<h2>The idea</h2>
+<p>A synthetic set is useful only if you can show it is private, held out, and measured.</p><ul><li><strong>Write the templates down.</strong> Fill them from a closed lexicon. A seed should give the same rows again.</li><li><strong>Check privacy and leakage.</strong> Identifier patterns fail closed. Exact text must not appear in the golden set.</li><li><strong>Gate on the golden set.</strong> If the pass rate drops, do not release.</li><li><strong>Report totals, not row text</strong>. The starter fills templates. It is not a trained generator.</li></ul>
+<p>Check yourself: your new predictor scores 0.75 on the golden set and last week's score was 1.0. Do you release? (No. The gate must block the regression.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> generate a synthetic labelled set that stays clear of a frozen eval set, then use that eval set to gate a release.</p>
+<h3>Steps</h3>
+<ol>
+<li>Review <code>TEMPLATES</code>, <code>LEXICON</code>, and <code>GOLDEN</code> (Sample Clinic A). Keep the lexicon synthetic.</li>
+<li>Run <code>generate()</code> with a fixed seed. Re-run it and confirm the same rows.</li>
+<li>Run <code>curate()</code> against <code>GOLDEN</code>. Fix any privacy or leak errors.</li>
+<li>Score a predictor with <code>evaluate()</code> on <code>GOLDEN</code>. Show one <code>gate()</code> that releases and one that blocks a regression.</li>
+<li>Write <code>report()</code> from the measured figures only.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/syndata/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Same seed is deterministic; labels come from the templates; generated rows are privacy-clear and do not leak into golden; a dirty lexicon or missing slot fails closed; curate flags overlap, privacy, and unknown labels; the stub scores golden perfectly and a weak stub does not; gate blocks a regression and allows a hold or gain; the report is totals only; empty generate and evaluate; different seeds differ.</p>
+<h3>Numbers to report</h3>
+<p>Generated count, curation ok, privacy-clear flag, eval n, pass rate, gate decision. Measured only.</p><h2>You are done when you can show</h2><ol>
+<li>A generator that fills written templates from a closed synthetic lexicon and emits a labelled set of a requested size, deterministically from a seed.</li>
+<li>A privacy check on every generated row using the same identifier patterns as the privacy-masking project, failing closed on a hit.</li>
+<li>A leakage check against a frozen golden eval set: no shared ids and no exact text.</li>
+<li>An eval harness on that golden set with pass/fail graders, and a release gate that blocks a regression in pass rate.</li>
+<li>A totals-only report: generated count, curation flags, eval n, pass rate. Row text is never stored in the report.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generation</td>
+<td>Requested size, deterministic seed, labels from the written templates</td>
+<td>Undersized set, or non-repeatable output</td>
+</tr>
+<tr>
+<td>Privacy / leakage</td>
+<td>0 identifier-pattern hits; 0 id or exact-text leaks into the golden set</td>
+<td>Any hit or leak left in</td>
+</tr>
+<tr>
+<td>Eval gate</td>
+<td>Harness scores the golden set; a lower pass rate is blocked</td>
+<td>No graders, or a regression is released</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Counts and pass rate match a hand check; no row text</td>
+<td>Mismatch, invented numbers, or row text in the report</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: real personal data in the generated set; a leak into the golden set; releasing a regressing eval; a report that stores row text.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/synthetic-data/synthetic-data-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/small-model-narrow/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/doc-pipeline/">Next: Ingest, transform, then show where it came from</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: If it isn&#x27;t logged, it didn&#x27;t happen. If the log can change, it can&#x27;t be trusted. (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: If it isn't logged, it didn't happen. If the log can change, it can't be trusted. (DRAFT v0)</h1>
+<p>When someone asks "why did the agent do that?", the audit log answers.
+- <strong>One record per action</strong>, written as it happens.
+- <strong>Store fingerprints (hashes) of content</strong>, not the content itself.
+- <strong>Chain the records:</strong> each one includes the previous record's hash, so changing history breaks the chain.
+- <strong>Verify regularly</strong> and know which record broke.</p>
+<p>Check yourself: someone deletes record 5 of 10. Which record fails verification? (Record 6, whose previous-hash no longer matches.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

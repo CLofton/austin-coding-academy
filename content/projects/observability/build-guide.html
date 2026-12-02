@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Observability dashboard for tokens, cost, latency and failures (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Observability dashboard for tokens, cost, latency and failures (DRAFT v0)</h1>
+<p><strong>Goal:</strong> see what every model call costs, how slow it is, and how often it fails, without storing what was said.</p>
+<h2>Steps</h2>
+<ol>
+<li>Wrap your model call with <code>Tracer.span(route)</code>; record tokens and status.</li>
+<li>Write <code>prices.json</code> for your models (cite the source page and date).</li>
+<li>Generate ≥100 synthetic calls with some failures.</li>
+<li>Call <code>summary()</code> and render a table/HTML dashboard.</li>
+<li>Set an error budget; show one run under budget and one over.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/obs/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Span fields present; content is never stored; percentiles on known data; cost math; error-budget alert both ways.</p>
+<h2>Numbers to report</h2>
+<p>Calls, error rate, p50/p95 latency, tokens in/out, total cost per route, and the budget decision.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

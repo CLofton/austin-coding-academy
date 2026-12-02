@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: A prompt is not production until it beats the last one (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: A prompt is not production until it beats the last one (DRAFT v0)</h1>
+<p>Prompt changes go through the same kind of gate as any other production change (FDE-LO105-P, FDE-LO060).
+- <strong>Versions are immutable.</strong> Store a new id; do not edit the old text.
+- <strong>Split traffic on purpose.</strong> A written, stable rule decides which request sees which version.
+- <strong>The eval is the blocker.</strong> Promote only when the candidate's pass rate is strictly higher. A tie stays out.
+- <strong>Keep a rollback and a totals-only report.</strong> Version ids and rates, not the prompt text (FDE-LO011).</p>
+<p>Check yourself: the new prompt ties the production pass rate. Do you promote it? (No. Equal scores stay blocked.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

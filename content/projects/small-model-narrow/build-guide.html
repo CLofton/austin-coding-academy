@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Fine-tuned small model that beats a big one on a narrow task (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Fine-tuned small model that beats a big one on a narrow task (DRAFT v0)</h1>
+<p><strong>Goal:</strong> show, with measured numbers, that a small adapted model can beat a big prompt-only model on one narrow task, without leaking data between train and test.</p>
+<h2>Steps</h2>
+<ol>
+<li>Review <code>ROWS</code> (Sample Clinic A FAQ labels). Add rows if you need more; keep the set synthetic.</li>
+<li>Run <code>curate()</code>; fix any privacy, duplicate-id, or train/test leak errors.</li>
+<li>Score <code>predict_big</code> and <code>predict_small</code> on the held-out set (accuracy, cost, latency).</li>
+<li>Set a written budget and call <code>gate()</code>. Show one run that promotes and one that is blocked.</li>
+<li>Write <code>memo()</code> from the measured figures only. Write a short adaptation plan (baseline, gates, decision) to go with it (FDE-LO101-P).</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/adapt/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Clean fixture curates; privacy and leak checks fail closed; the small model beats the big one on the fixture; empty train and empty score; gate promotes a win and blocks a tie/loss or over-budget run; memo is totals only.</p>
+<h2>Numbers to report</h2>
+<p>Train/test sizes, accuracies, costs, latencies, gate decision, privacy-clear flag. Measured only.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

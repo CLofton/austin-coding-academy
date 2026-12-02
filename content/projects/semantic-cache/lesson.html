@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Don&#x27;t pay twice for the same question (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Don't pay twice for the same question (DRAFT v0)</h1>
+<p>A semantic cache remembers answers you have already paid for (FDE-LO104-P).
+- <strong>Write the threshold down.</strong> Close questions share an answer; distant ones must still go to the model.
+- <strong>The starter uses token overlap</strong> as a stand-in. In production, cite the method and the threshold you measured.
+- <strong>Stale is a miss.</strong> Expire or clear entries when the source answers change. You can also turn the cache off.
+- <strong>Log the savings, not the text.</strong> Hits, misses, spend. No secrets in the cache (FDE-LO011).</p>
+<p>Check yourself: two questions share 9 of 10 tokens and your threshold is 0.8. Is the second a hit? (Yes, if it is at or above the threshold and the entry has not expired.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Eval pipeline (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Eval pipeline (DRAFT v0)</h1>
+<p><strong>Goal:</strong> every change to a prompt or model runs against a golden set and is blocked if it regresses.</p>
+<h2>Steps</h2>
+<ol>
+<li>Write <code>data/golden.jsonl</code> (synthetic, ≥20 rows): <code>{"id","input","expected","grader"}</code>.</li>
+<li>Implement graders in <code>evalpipe/graders.py</code> (<code>exact</code>, <code>keywords</code>).</li>
+<li>Implement <code>run_suite(tasks, system_fn)</code> → per-task pass/fail.</li>
+<li>Implement <code>gate(baseline, candidate, tolerance)</code> → <code>(ok, regressed_ids)</code>.</li>
+<li>Save the baseline results as JSON. The CLI exits with code 1 when the gate blocks.</li>
+<li>Wire it in as a pre-deploy step (any CI or a shell script).</li>
+<li>Break your system on purpose and show the gate blocking it.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/
+  evalpipe/graders.py   # graders
+  evalpipe/runner.py    # run_suite, gate, report
+  data/golden.jsonl     # 5 synthetic examples; extend to ≥20
+  tests/test_evalpipe.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Unit tests for each grader; a gate test for a pass-rate drop; a gate test for a single-task regression at the same pass rate; a report test that checks no inputs leak into it.</p>
+<h2>Numbers to report</h2>
+<p>Golden set size, baseline pass rate, candidate pass rate, number of regressed tasks, gate decision, and suite runtime (measured).</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

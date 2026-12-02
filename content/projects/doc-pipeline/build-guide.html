@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Document pipeline that parses messy PDFs, tables and scans (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Document pipeline that parses messy PDFs, tables and scans (DRAFT v0)</h1>
+<p><strong>Goal:</strong> take synthetic documents from ingestion through a transform to a user-facing path, with governance totals and a written confidence rule.</p>
+<h2>Steps</h2>
+<ol>
+<li>Review <code>DOCS</code> (Sample Clinic A hours poster, insurance table, and a parking scan). Keep the set synthetic.</li>
+<li>Run <code>ingest()</code>; fix any privacy, missing-page, or sensitivity errors.</li>
+<li>Run <code>pipeline()</code> at a written confidence threshold. Show one item accepted and one scan line refused.</li>
+<li>Check that every accepted item has a source document and page.</li>
+<li>Call <code>report()</code> and quote only the totals.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/docpipe/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Clean fixture ingest counts; privacy on text and table cells fails closed; missing pages, unknown kind or sensitivity, and duplicate or missing ids fail; text and table items cite a page; a low-confidence scan line is refused; the threshold accepts a borderline item; the report is totals only; empty input reports zeros; sensitivity and lineage are propagated.</p>
+<h2>Numbers to report</h2>
+<p>Documents, pages by kind, accepted, refused, errors. Measured only.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

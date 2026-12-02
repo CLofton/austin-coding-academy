@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Append-only audit log for every agent action (security S11) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Append-only audit log for every agent action (security S11) (DRAFT v0)</h1>
+<p><strong>Goal:</strong> be able to prove what the agent did, in order, and show nobody changed the record.</p>
+<h2>Steps</h2>
+<ol>
+<li>Call <code>AuditLog.append()</code> from every agent action (reuse the agent-approval project).</li>
+<li>Run 20 synthetic tasks.</li>
+<li>Run <code>verify()</code>.</li>
+<li>Tamper with one record; verify again and find it.</li>
+<li>Write the reconstruction for one task.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/audit/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Chain verifies; edit detected; delete detected; reorder detected; no raw text stored.</p>
+<h2>Numbers to report</h2>
+<p>Records, actions covered %, tamper tests run, and detected (must be all).</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

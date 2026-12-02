@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: Prompt versioning system with A/B testing (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: Prompt versioning system with A/B testing (DRAFT v0)</h1>
+<p>LOs: FDE-LO105-P (primary), FDE-LO060, FDE-LO011, FDE-LO049. Menu: production P7 (stretch). Synthetic data only.. Menu: production P7 (stretch). Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>Prompts are stored as immutable versions (an id and the text). A version is never edited in place.</li>
+<li>A/B assignment: each synthetic request is assigned to a version by a written, stable rule (for example a hash and weights).</li>
+<li>Each version is scored on the same eval set, with a pass rate and the failed task ids (FDE-LO060).</li>
+<li>An eval blocker: a candidate is promoted to production only when its pass rate beats the current production version (FDE-LO105-P). Equal scores stay blocked.</li>
+<li>Rollback to the previous production version, and a totals-only report (version ids, n, pass rates, production pointer) with no prompt text (FDE-LO011).</li>
+</ol>
+<h2>Rubric (draft thresholds, board may change)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immutability</td>
+<td>Versions are append-only; old text is unchanged</td>
+<td>In-place edit</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td>The same request id always maps to the same version</td>
+<td>Unstable assignment</td>
+</tr>
+<tr>
+<td>Eval blocker</td>
+<td>Promote only when the candidate's pass rate is strictly higher</td>
+<td>Equal or worse candidate is promoted</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Restores the previous production version</td>
+<td>Cannot restore, or skips the blocker</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Totals only; 0 prompt strings in the report</td>
+<td>Prompt text or invented rates</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table>
+<p>Critical errors (automatic fail): promoting a worse or tied prompt; logging prompt text in the promotion report; real personal data in the eval set.</p>
+<p>Missing: No existing LO covers A/B testing (board: P7 is stretch, no new LO). The starter assigns by a hash of the request id. Traffic-share math beyond that rule is not sourced here.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

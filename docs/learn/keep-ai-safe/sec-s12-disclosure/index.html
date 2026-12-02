@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write it up so someone else can review it | AustIn Coding Academy</title><meta name="description" content="Responsible-disclosure write-up / published threat model">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="keep-ai-safe/sec-s12-disclosure"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/keep-ai-safe/">Keep AI safe</a> / Lesson 8 of 8</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/keep-ai-safe/sec-s12-disclosure/">Sign up free</a> to save your progress.</div>
+<h1>Write it up so someone else can review it</h1><p class="sub">Responsible-disclosure write-up / published threat model</p>
+<h2>The idea</h2>
+<p>A portfolio finding is a redacted write-up of something you found in your own sandbox (Spine 12).</p><ul><li><strong>Stay on your own sandbox.</strong> A third-party target fails closed. This starter does not send or publish externally.</li><li><strong>Fill every advisory field.</strong> Title, severity, impact, reproduction, and a fix. Name Open gaps in the threat model.</li><li><strong>Redact, then count.</strong> Identifier patterns become <code>[redacted]</code>. Evidence is totals only.</li><li><strong>The timeline stops at owner review.</strong> Found, drafted, held — not sent.</li></ul>
+<p>Check yourself: you have a clean advisory for your sandbox and someone asks you to file it against a public project today. What does this starter do? (It refuses the external target. Outbound disclosure is not part of the starter.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> write a redacted advisory and portfolio case for a finding in your own sandbox, without sending anything or targeting a third-party system.</p>
+<h3>Steps</h3>
+<ol>
+<li>Review <code>FINDING</code> and <code>THREAT_MODEL</code> (Sample Clinic A email-to-CRM sandbox). Keep the target <code>own-sandbox</code>.</li>
+<li>Run <code>validate_finding()</code> and <code>public_packet()</code>. Confirm identifier patterns are redacted and evidence is totals only.</li>
+<li>Run <code>publish_threat_model()</code> and list every Open gap.</li>
+<li>Record <code>found</code>, <code>drafted</code>, and <code>owner-review</code> on <code>Timeline</code>. Do not record a send.</li>
+<li>Build <code>portfolio_case()</code> from the packet and measured metrics only.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/disclose/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>A valid finding packs; missing fields fail; a third-party target fails; the public packet redacts identifiers and drops payload keys; evidence must be totals; the timeline is append-only and refuses outbound or unknown states; the threat model lists Open gaps and redacts; the portfolio case uses measured metrics and rejects text metrics; invalid severity and empty reproduction fail; the local fixture flag and redact helper work.</p>
+<h3>Numbers to report</h3>
+<p>Required fields present, open gaps, measured evidence totals, timeline length. Measured only.</p><h2>You are done when you can show</h2><ol>
+<li>A finding record against the learner's own sandbox with every required advisory field: id, title, severity, target, component, summary, impact, reproduction, and remediation.</li>
+<li>The target must be the learner's own sandbox. A third-party or external target fails closed.</li>
+<li>A public packet and a published threat model that redact identifier patterns and carry totals-only evidence — no payloads, prompts, or secrets.</li>
+<li>An append-only timeline of local states (found, drafted, owner-review, held). Outbound send or external publish is not part of this starter.</li>
+<li>A redacted portfolio case study with measured metrics only (Spine 12).</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Advisory fields</td>
+<td>All required fields present; severity is known; target is own-sandbox</td>
+<td>A missing field, or a third-party target</td>
+</tr>
+<tr>
+<td>Redaction</td>
+<td>Identifier patterns are redacted; evidence and metrics are totals only</td>
+<td>A payload, secret, or raw identifier in the public packet</td>
+</tr>
+<tr>
+<td>Timeline</td>
+<td>Local states append; outbound statuses are refused</td>
+<td>A sent or externally published event is recorded</td>
+</tr>
+<tr>
+<td>Portfolio case</td>
+<td>Measured metrics and an internal-redacted audience</td>
+<td>Invented numbers, or secrets in the case</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: a finding aimed at a third-party system; a public packet that stores a payload, secret, or raw identifier; recording an outbound disclosure event in this starter.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/keep-ai-safe/sec-s12-disclosure/sec-s12-disclosure-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/keep-ai-safe/sec-s11-audit-log/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/account/">See your progress</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

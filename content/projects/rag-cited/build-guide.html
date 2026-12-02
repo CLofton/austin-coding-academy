@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: RAG with citations (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: RAG with citations (DRAFT v0)</h1>
+<p><strong>Goal:</strong> answers come only from your documents, cite them, and refuse when the documents don't cover the question.</p>
+<h2>Steps</h2>
+<ol>
+<li>Build a synthetic corpus of ≥30 docs for 2 fake tenants: <code>{"id","tenant","text"}</code>.</li>
+<li>Run the starter: <code>keyword_score</code> + <code>ngram_score</code> → <code>hybrid</code> (weight <code>alpha</code>).</li>
+<li>Add <code>rerank</code> (the starter uses term-overlap density; you can swap in a stronger reranker).</li>
+<li><code>answer()</code> returns <code>{text, citations}</code> or a refusal.</li>
+<li>Label ≥20 questions with their correct doc id. Measure hit@3 for alpha=1.0 (keyword only) vs your chosen alpha.</li>
+<li>Hand the answers to the hallucination detector project for a support check.</li>
+</ol>
+<h2>Starter layout</h2>
+<p><code>starter/rag/core.py</code>, <code>starter/tests/test_rag.py</code>. Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Tenant isolation, citations ⊆ retrieved, refusal below the threshold, and hybrid ranking finds a doc that keyword search alone misses (typo case).</p>
+<h2>Numbers to report</h2>
+<p>Corpus size, hit@3 keyword vs hybrid, refusal rate on out-of-corpus questions, and cross-tenant leaks (must be 0).</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

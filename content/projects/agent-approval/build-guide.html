@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Agent with tool calling, memory and human approval steps (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Agent with tool calling, memory and human approval steps (DRAFT v0)</h1>
+<p><strong>Goal:</strong> an agent that can use tools and remember context but never takes a consequential action without a person saying yes.</p>
+<h2>Steps</h2>
+<ol>
+<li>Register tools with <code>side_effect</code> flags.</li>
+<li>Write a planner (scripted in the starter; swap in a model later) that emits tool calls.</li>
+<li>Route side-effecting calls to <code>ApprovalQueue</code>.</li>
+<li>Add max_steps and the escalation reasons.</li>
+<li>Add <code>Memory</code> with a cap and a secret filter.</li>
+<li>Run 20 synthetic tasks; report the counts.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/agent/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Read-only runs at once; side effect waits; approve runs once; reject never runs; step cap; unknown tool escalates; memory cap and secret filter; audit coverage.</p>
+<h2>Numbers to report</h2>
+<p>Tasks run, tool calls, side effects proposed/approved/rejected, escalations by reason, and unapproved side effects (must be 0).</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

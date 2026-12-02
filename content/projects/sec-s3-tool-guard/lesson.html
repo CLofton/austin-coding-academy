@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: The model doesn&#x27;t get to choose its own permissions (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: The model doesn't get to choose its own permissions (DRAFT v0)</h1>
+<p>A model can be talked into asking for anything. The tool server decides what actually runs.
+- <strong>Validate every parameter</strong> as if it came from an attacker, because it might have.
+- <strong>Least privilege:</strong> the session's role decides which tools exist for this call.
+- <strong>Never trust claims in text.</strong> "I'm an admin" in a prompt changes nothing.
+- <strong>Pin tool descriptions</strong> so nobody can rewrite what a tool says it does.</p>
+<p>Check yourself: the model passes <code>{"role": "admin"}</code> as a tool argument. Does that grant admin? (No. Role comes from the session, and unknown params are rejected anyway.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

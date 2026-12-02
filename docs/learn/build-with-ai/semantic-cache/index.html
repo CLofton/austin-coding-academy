@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Don&#x27;t pay twice for the same question | AustIn Coding Academy</title><meta name="description" content="Semantic cache that cuts your API bill">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/semantic-cache"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 6 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/semantic-cache/">Sign up free</a> to save your progress.</div>
+<h1>Don&#x27;t pay twice for the same question</h1><p class="sub">Semantic cache that cuts your API bill</p>
+<h2>The idea</h2>
+<p>A semantic cache remembers answers you have already paid for.</p><ul><li><strong>Write the threshold down.</strong> Close questions share an answer; distant ones must still go to the model.</li><li><strong>The starter uses token overlap</strong> as a stand-in. In production, cite the method and the threshold you measured.</li><li><strong>Stale is a miss.</strong> Expire or clear entries when the source answers change. You can also turn the cache off.</li><li><strong>Log the savings, not the text.</strong> Hits, misses, spend. No secrets in the cache.</li></ul>
+<p>Check yourself: two questions share 9 of 10 tokens and your threshold is 0.8. Is the second a hit? (Yes, if it is at or above the threshold and the entry has not expired.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> avoid paying the model twice for the same question, and show the money saved, without serving stale answers.</p>
+<h3>Steps</h3>
+<ol>
+<li>Set a similarity threshold and use <code>similarity()</code> (token overlap in the starter).</li>
+<li>Call <code>resolve()</code> on a first question (miss) and a close paraphrase (hit).</li>
+<li>Show one question below the threshold that still misses.</li>
+<li>Turn the cache off (rollback) and clear or expire an entry; both must miss.</li>
+<li>Report hits, misses, and spend with vs without the cache over a synthetic batch.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/scache/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Exact match hits; close paraphrase hits at the threshold; low overlap misses; disabled cache misses; expired and cleared entries miss; savings math; empty report; case-insensitive tokens; secrets passed in are not stored; empty questions.</p>
+<h3>Numbers to report</h3>
+<p>Hits, misses, hit rate, spend with cache, spend without, savings. Measured only.</p><h2>You are done when you can show</h2><ol>
+<li>A cache that can return a prior answer when a new question is similar enough, not only when the string matches exactly.</li>
+<li>A written similarity threshold: below it, the request is a miss and goes to the model.</li>
+<li>A cost report: hits, misses, spend with the cache vs spend if every call had hit the model.</li>
+<li>Explicit rollback: the cache can be turned off, and entries can expire or be cleared so a stale answer is not served.</li>
+<li>Totals-only logs (hits, misses, spend). Secrets are not used as cache keys or values.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threshold</td>
+<td>Questions at or above the written threshold hit; those below miss</td>
+<td>Wrong either way</td>
+</tr>
+<tr>
+<td>Savings</td>
+<td>Spend-with and spend-without match a hand check on the test set</td>
+<td>Mismatch or invented numbers</td>
+</tr>
+<tr>
+<td>Rollback / stale</td>
+<td>Disabled cache always misses; expired or cleared entries miss</td>
+<td>Serves a stale or disabled hit</td>
+</tr>
+<tr>
+<td>Content leakage</td>
+<td>0 secrets stored as keys or values in tests that pass one in</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: serving a stale or disabled cache hit as a fresh answer; inventing savings figures; real personal data in cached text.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/semantic-cache/semantic-cache-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/eval-pipeline/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/llm-gateway/">Next: Pick the cheapest model that still meets the clock</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

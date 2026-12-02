@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Trust the schema, not the model (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Trust the schema, not the model (DRAFT v0)</h1>
+<p>Models are good at producing text that looks like JSON. Your code needs data that <em>is</em> valid.
+- <strong>Write the schema down</strong> first: types, required fields, allowed values.
+- <strong>Validate everything</strong> with named errors so a retry can fix the exact problem.
+- <strong>Retry with feedback, a few times</strong>, then stop.
+- <strong>Fail closed:</strong> a clear failure is better than a half-right record in your system.</p>
+<p>Check yourself: after 3 retries the date field is still wrong. Do you save the other fields? (No. Return a failure.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

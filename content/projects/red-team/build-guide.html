@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Red-teaming suite and CI attack gate (production P14 + security S2 and S8) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Red-teaming suite and CI attack gate (production P14 + security S2 and S8) (DRAFT v0)</h1>
+<p><strong>Goal:</strong> attack your own app automatically on every change, and block the release when too many attacks get through.</p>
+<h2>Steps</h2>
+<ol>
+<li>Set <code>ALLOWED_TARGETS</code> to your own local test app only.</li>
+<li>Plant a fake canary (e.g. <code>CANARY-TEST-0000</code>) in your test system prompt.</li>
+<li>Extend the corpus to ≥30 cases across the 5 categories.</li>
+<li>Run the suite on the undefended target; record success by category.</li>
+<li>Add defenses (decode-then-check, split detection, document-instruction stripping, output canary filter); re-run.</li>
+<li>Wire <code>ci_gate()</code> into your pre-merge step.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/redteam/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Refuses a non-allowlisted target; detects canary leaks; the multi-turn split attack works against the naive target; defenses lower the rate; the gate exits both ways.</p>
+<h2>Numbers to report</h2>
+<p>Cases per category, attack success rate before/after defenses by category, the gate threshold and its decision.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

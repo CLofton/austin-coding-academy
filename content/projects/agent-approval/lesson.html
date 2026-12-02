@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Let the agent act, but keep a person on the important buttons (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Let the agent act, but keep a person on the important buttons (DRAFT v0)</h1>
+<p>An agent picks tools in a loop. Some tools only read; some change the world (send, book, pay, delete).
+- <strong>Label every tool</strong> as read-only or side-effecting.
+- <strong>Propose, then approve</strong> for side effects. The agent's job ends at "here is what I want to do and why".
+- <strong>Know when to stop:</strong> a step limit and clear escalation reasons stop runaway loops.
+- <strong>Memory is data too.</strong> Cap it, and never put secrets in it.</p>
+<p>Check yourself: the agent wants to call <code>send_invoice</code> and you approve it twice by accident. How many invoices go out? (One, because approval is idempotent.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

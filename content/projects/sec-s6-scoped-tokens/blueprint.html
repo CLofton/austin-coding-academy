@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: Auth broker: agent acts with scoped, time-limited tokens (security S6) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: Auth broker: agent acts with scoped, time-limited tokens (security S6) (DRAFT v0)</h1>
+<p>LOs: FDE-LO004 (primary), FDE-LO005, FDE-LO007, FDE-LO011; Spine 2 (no stored passwords). Menu: security S6. Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>The agent never holds the user's password. A broker issues it short-lived tokens with explicit scopes.</li>
+<li>Tokens are signed. Verification uses a constant-time comparison (FDE-LO007).</li>
+<li>Expired, tampered and out-of-scope tokens are rejected with a reason code.</li>
+<li>Side-effecting scopes (e.g. <code>calendar:write</code>) need a human approval id to be issued (FDE-LO004/005).</li>
+<li>Logs never contain tokens or the signing key (FDE-LO011).</li>
+</ol>
+<h2>Rubric (draft thresholds, board may change)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamper/expiry/scope rejection</td>
+<td>100% of starter + learner cases rejected</td>
+<td>Any accepted</td>
+</tr>
+<tr>
+<td>Write scopes without approval</td>
+<td>0 issued</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>Constant-time</td>
+<td>Plain equality</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>No token or key strings</td>
+<td>Any</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table>
+<p>Critical errors (automatic fail): storing user passwords; hard-coded real keys; tokens in logs.</p>
+<p>Missing: this is a teaching broker, not a standards-compliant identity server. Production uses a vetted identity provider.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

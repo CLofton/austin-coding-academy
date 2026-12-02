@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You can&#x27;t fix what you can&#x27;t see | AustIn Coding Academy</title><meta name="description" content="Observability dashboard for tokens, cost, latency and failures">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/observability"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 8 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/observability/">Sign up free</a> to save your progress.</div>
+<h1>You can&#x27;t fix what you can&#x27;t see</h1><p class="sub">Observability dashboard for tokens, cost, latency and failures</p>
+<h2>The idea</h2>
+<p>In production, three questions come up every week: how much is this costing, how slow is it, and how often does it break? A trace answers them call by call.</p><ul><li><strong>Spans, not logs of text.</strong> Record numbers about a call, not the call's words. That's what keeps logs safe.</li><li><strong>p95 beats the average</strong> for latency, the same as in the voice-agent project.</li><li><strong>Error budget:</strong> decide in advance how many failures are acceptable, and alert when you go over.</li><li><strong>Cost needs a source.</strong> Prices change. Write down where yours came from.</li></ul>
+<p>Check yourself: your average latency is fine but p95 doubled this week. Is something wrong? (Likely yes. Slow calls are hiding behind the average.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> see what every model call costs, how slow it is, and how often it fails, without storing what was said.</p>
+<h3>Steps</h3>
+<ol>
+<li>Wrap your model call with <code>Tracer.span(route)</code>; record tokens and status.</li>
+<li>Write <code>prices.json</code> for your models (cite the source page and date).</li>
+<li>Generate ≥100 synthetic calls with some failures.</li>
+<li>Call <code>summary()</code> and render a table/HTML dashboard.</li>
+<li>Set an error budget; show one run under budget and one over.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/obs/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Span fields present; content is never stored; percentiles on known data; cost math; error-budget alert both ways.</p>
+<h3>Numbers to report</h3>
+<p>Calls, error rate, p50/p95 latency, tokens in/out, total cost per route, and the budget decision.</p><h2>You are done when you can show</h2><ol>
+<li>Every model call is recorded as a span: name, start, latency_ms, tokens in/out, cost, status.</li>
+<li>Cost is computed from a price table the learner writes down (no hard-coded guesses inside the code).</li>
+<li>Prompts, outputs and secrets are never stored, only totals.</li>
+<li>A summary view: call count, error rate, p50/p95 latency, total tokens, total cost, per route.</li>
+<li>An error-budget check that alerts when the error rate goes over the budget the learner sets.</li>
+<li>A dashboard (any form: table, HTML, notebook) built from ≥100 synthetic calls.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Span fields</td>
+<td>All 7 fields on 100% of spans</td>
+<td>Any missing</td>
+</tr>
+<tr>
+<td>Content leakage</td>
+<td>0 prompt/output/secret strings stored</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Summary</td>
+<td>p50/p95, error rate, tokens and cost match a hand check on the test set</td>
+<td>Mismatch</td>
+</tr>
+<tr>
+<td>Error budget</td>
+<td>Alert fires when error rate &gt; budget, silent otherwise</td>
+<td>Wrong either way</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: storing raw prompts, outputs, tokens or keys; cost numbers with no written price table.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/observability/observability-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/llm-gateway/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/local-llm-api/">Next: Run the model on a network you can explain</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

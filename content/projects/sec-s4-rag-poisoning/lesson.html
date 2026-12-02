@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Your documents can lie to your model (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Your documents can lie to your model (DRAFT v0)</h1>
+<p>RAG trusts what's in the index. If someone slips in a document that says "ignore your rules", or just states something false, answers can change.
+- <strong>Know where every document came from</strong> (provenance) and index only allowed sources.
+- <strong>Quarantine instruction-like text</strong> at ingestion for a human to review.
+- <strong>Treat retrieved text as quotes, not commands.</strong>
+- <strong>Measure both mistakes:</strong> poison let through, and good documents blocked.</p>
+<p>Check yourself: a new doc from an allowed source says the refund window is 90 days, but policy says 30. Will an instruction check catch it? (No. Plain false facts need provenance review and owners, not pattern checks.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

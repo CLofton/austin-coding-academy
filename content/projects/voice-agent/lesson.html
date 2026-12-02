@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Fast, but never booking on its own (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Fast, but never booking on its own (DRAFT v0)</h1>
+<p>A phone agent has two jobs that pull against each other: be fast enough to feel like a conversation, and be careful enough to never commit something a person didn't approve.</p>
+<ul>
+<li><strong>Measure each stage.</strong> The total latency is the sum of listening, thinking and speaking. You can only fix the stage you've measured.</li>
+<li><strong>Use p95, not the average.</strong> The slow calls are the ones callers remember.</li>
+<li><strong>Propose, then approve.</strong> The model proposes a slot. A human (or a rule the client signed off on) approves it, and only the approval step writes. This is the same human-approval pattern as FDE-LO004/005.</li>
+<li><strong>Audit without personal data.</strong> Log the slot, the decision and the approver id. Don't log the caller's name or number.</li>
+</ul>
+<p>Check yourself: your median is 600 ms and your p95 is 1400 ms. Did you pass the target? (No. The target is on p95.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

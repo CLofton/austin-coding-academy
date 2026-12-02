@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Threat model for an agent that reads email and writes to a CRM (security S1) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Threat model for an agent that reads email and writes to a CRM (security S1) (DRAFT v0)</h1>
+<p><strong>Goal:</strong> find every way untrusted text can reach a dangerous action, before you build.</p>
+<h2>Steps</h2>
+<ol>
+<li>Describe your synthetic system in <code>components</code> and <code>flows</code>.</li>
+<li>Run <code>attack_paths()</code>.</li>
+<li>Add a mitigation per path in <code>mitigations</code>.</li>
+<li>Run <code>open_paths()</code> until it's empty or every remaining path is a deliberate Open.</li>
+<li>Write the checklist.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/tm/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Finds an indirect path through the model; a mitigation closes a path; a sensitive flow to an external component is flagged; a cycle doesn't loop forever.</p>
+<h2>Numbers to report</h2>
+<p>Components, flows, attack paths found, mitigated, Open, sensitive-external flows.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Ingest, transform, then show where it came from (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Ingest, transform, then show where it came from (DRAFT v0)</h1>
+<p>A document pipeline is an ingestion-to-user-facing path you can explain, with governance written down (FDE-LO109-P).
+- <strong>Label sensitivity first.</strong> Public and operational are fine in this starter. Identifier patterns fail closed (FDE-LO003).
+- <strong>Cite the page.</strong> Every user-facing item needs a source document and page, plus a confidence score.
+- <strong>Refuse the weak line.</strong> A scan token under your written threshold is refused, not guessed.
+- <strong>Report totals, not page text</strong> (FDE-LO011). The starter uses already-extracted page records. It does not parse binaries.</p>
+<p>Check yourself: a scan line is listed at 0.42 and your threshold is 0.80. Do you show that line to the user? (No. It is refused and counted in the report.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

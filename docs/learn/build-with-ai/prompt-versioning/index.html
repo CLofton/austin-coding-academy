@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A prompt is not production until it beats the last one | AustIn Coding Academy</title><meta name="description" content="Prompt versioning system with A/B testing">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/prompt-versioning"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 4 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/prompt-versioning/">Sign up free</a> to save your progress.</div>
+<h1>A prompt is not production until it beats the last one</h1><p class="sub">Prompt versioning system with A/B testing</p>
+<h2>The idea</h2>
+<p>Prompt changes go through the same kind of gate as any other production change.</p><ul><li><strong>Versions are immutable.</strong> Store a new id; do not edit the old text.</li><li><strong>Split traffic on purpose.</strong> A written, stable rule decides which request sees which version.</li><li><strong>The eval is the blocker.</strong> Promote only when the candidate's pass rate is strictly higher. A tie stays out.</li><li><strong>Keep a rollback and a totals-only report.</strong> Version ids and rates, not the prompt text.</li></ul>
+<p>Check yourself: the new prompt ties the production pass rate. Do you promote it? (No. Equal scores stay blocked.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> change a prompt only when a held-out eval says the new version is better, and be able to roll the change back.</p>
+<h3>Steps</h3>
+<ol>
+<li><code>register()</code> two prompt versions. Do not edit a version after it is stored.</li>
+<li><code>assign()</code> a batch of request ids across the two versions; show that the same id is stable.</li>
+<li><code>evaluate()</code> both versions on the same synthetic eval set.</li>
+<li><code>promote()</code> the winner (eval blocker must refuse a worse or tied candidate).</li>
+<li><code>rollback()</code> to the previous production version and print <code>report()</code> (ids and rates only).</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/pver/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Versions are immutable; assignment is stable and respects weights; eval pass rates are correct; first promote has no production yet; a better candidate promotes; a worse or tied candidate is blocked; rollback works; the report has no prompt text.</p>
+<h3>Numbers to report</h3>
+<p>Pass rate per version, failed task ids, production version, promote or block decision. Measured only.</p><h2>You are done when you can show</h2><ol>
+<li>Prompts are stored as immutable versions (an id and the text). A version is never edited in place.</li>
+<li>A/B assignment: each synthetic request is assigned to a version by a written, stable rule (for example a hash and weights).</li>
+<li>Each version is scored on the same eval set, with a pass rate and the failed task ids.</li>
+<li>An eval blocker: a candidate is promoted to production only when its pass rate beats the current production version. Equal scores stay blocked.</li>
+<li>Rollback to the previous production version, and a totals-only report (version ids, n, pass rates, production pointer) with no prompt text.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immutability</td>
+<td>Versions are append-only; old text is unchanged</td>
+<td>In-place edit</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td>The same request id always maps to the same version</td>
+<td>Unstable assignment</td>
+</tr>
+<tr>
+<td>Eval blocker</td>
+<td>Promote only when the candidate's pass rate is strictly higher</td>
+<td>Equal or worse candidate is promoted</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Restores the previous production version</td>
+<td>Cannot restore, or skips the blocker</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Totals only; 0 prompt strings in the report</td>
+<td>Prompt text or invented rates</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: promoting a worse or tied prompt; logging prompt text in the promotion report; real personal data in the eval set.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/prompt-versioning/prompt-versioning-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/hallucination-detector/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/build-with-ai/eval-pipeline/">Next: Why a demo isn&#x27;t a release</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

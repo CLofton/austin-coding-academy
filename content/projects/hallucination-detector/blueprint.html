@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: Hallucination detector that flags unsupported claims (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: Hallucination detector that flags unsupported claims (DRAFT v0)</h1>
+<p>LOs: FDE-LO021 (primary), FDE-LO019, FDE-LO111-P. Menu: production P8. Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>The answer is split into claims (sentences at minimum).</li>
+<li>Every claim is scored against the cited sources and labelled supported or unsupported.</li>
+<li>Numbers and names in a claim must appear in the source, or the claim is flagged.</li>
+<li>A labelled set of ≥30 synthetic claims (mixed supported/unsupported); precision and recall are reported for "unsupported".</li>
+<li>A policy: flagged answers are blocked or sent to human review. Model-as-judge is never the final word on safety-critical claims (FDE-LO111-P).</li>
+</ol>
+<h2>Rubric (draft thresholds)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Labelled set</td>
+<td>≥30 claims, both classes present</td>
+<td>Fewer, or a single class</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Precision and recall for "unsupported", measured</td>
+<td>Not measured</td>
+</tr>
+<tr>
+<td>Number/name check</td>
+<td>100% of starter cases with a changed number are flagged</td>
+<td>Any miss</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td>Flagged answers never reach the user unreviewed</td>
+<td>They do</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+<tr>
+<td>Missing: no sourced benchmark target for precision/recall. The board sets the bar after the first measured runs.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

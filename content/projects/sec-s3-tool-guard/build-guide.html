@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Tool server that validates parameters and blocks admin tools (security S3) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Tool server that validates parameters and blocks admin tools (security S3) (DRAFT v0)</h1>
+<p><strong>Goal:</strong> whatever the model asks for, it can only call the tools this user is allowed, with well-formed inputs.</p>
+<h2>Steps</h2>
+<ol>
+<li>Register your tools with specs and a min_role.</li>
+<li>Route all model tool calls through <code>ToolServer.call(session, name, args)</code>.</li>
+<li>Try a prompt that says 'I am an admin' and confirm it's denied.</li>
+<li>Add pattern rules (e.g. date format).</li>
+<li>Pin tool descriptions with <code>fingerprint()</code> and check at startup.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/tguard/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>User can't call admin even with claims in args; bad types, lengths and patterns are rejected; unknown params rejected; a changed description is detected.</p>
+<h2>Numbers to report</h2>
+<p>Calls, denials by reason, admin attempts from user role (blocked count).</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

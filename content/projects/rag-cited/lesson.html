@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Answer from the documents, or say you don&#x27;t know (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Answer from the documents, or say you don't know (DRAFT v0)</h1>
+<p>Retrieval-augmented generation means finding the right passages first, then answering only from them.
+- <strong>Hybrid search:</strong> keyword matching is precise but misses typos and synonyms. A second signal catches some of those. Combine the two and measure whether it actually helps.
+- <strong>Reranking:</strong> take the top handful of results and re-order them with a more careful score.
+- <strong>Citations:</strong> every claim points to a document id you actually retrieved.
+- <strong>Refusal:</strong> a weak top score means "I don't have that". Not answering is a feature.
+- <strong>Tenants:</strong> filter by tenant <em>before</em> scoring, so another customer's document can never be retrieved.
+Check yourself: why filter by tenant before ranking rather than after? (Because a filter applied after ranking can be skipped by a bug, and scores can leak information about another tenant's documents.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

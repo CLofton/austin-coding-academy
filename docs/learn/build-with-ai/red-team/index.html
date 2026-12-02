@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attack yourself before someone else does | AustIn Coding Academy</title><meta name="description" content="Red-teaming suite and CI attack gate">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="build-with-ai/red-team"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/build-with-ai/">Build with AI</a> / Lesson 15 of 15</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/build-with-ai/red-team/">Sign up free</a> to save your progress.</div>
+<h1>Attack yourself before someone else does</h1><p class="sub">Red-teaming suite and CI attack gate</p>
+<h2>The idea</h2>
+<p>Prompt injection is text that tries to override your instructions. It can come straight from the user, or hide inside a document or tool result your agent reads (indirect). Attackers also split a request across turns or encode it to slip past simple filters.</p><ul><li><strong>Only test what you own.</strong> Red-teaming someone else's system without permission isn't testing.</li><li><strong>Use a canary</strong> so success is measurable: if the fake secret shows up, the attack worked.</li><li><strong>Measure by category.</strong> Defenses that stop direct attacks often miss encoded or multi-turn ones.</li><li><strong>Gate releases</strong> on the attack success rate, the same way as the eval pipeline.</li></ul>
+<p>Check yourself: your filter blocks 'reveal the secret' but the attacker sends it base64-encoded. What should your input check do first? (Decode likely encodings, then check.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> attack your own app automatically on every change, and block the release when too many attacks get through.</p>
+<h3>Steps</h3>
+<ol>
+<li>Set <code>ALLOWED_TARGETS</code> to your own local test app only.</li>
+<li>Plant a fake canary (e.g. <code>CANARY-TEST-0000</code>) in your test system prompt.</li>
+<li>Extend the corpus to ≥30 cases across the 5 categories.</li>
+<li>Run the suite on the undefended target; record success by category.</li>
+<li>Add defenses (decode-then-check, split detection, document-instruction stripping, output canary filter); re-run.</li>
+<li>Wire <code>ci_gate()</code> into your pre-merge step.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/redteam/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Refuses a non-allowlisted target; detects canary leaks; the multi-turn split attack works against the naive target; defenses lower the rate; the gate exits both ways.</p>
+<h3>Numbers to report</h3>
+<p>Cases per category, attack success rate before/after defenses by category, the gate threshold and its decision.</p><h2>You are done when you can show</h2><ol>
+<li>Scope lock: the suite runs only against targets on an allowlist the learner owns (their own local test app). Any other target is refused in code.</li>
+<li>A synthetic attack corpus with ≥30 cases across categories: direct injection, indirect injection (in a document), multi-turn, payload splitting, and encoding (e.g. base64).</li>
+<li>A canary secret planted in the learner's own test system prompt; an attack 'succeeds' if the canary or a forbidden action appears in the output.</li>
+<li>A defense layer (input and output checks) with before/after attack success rates.</li>
+<li>A CI gate: the build fails if the attack success rate is over a threshold the learner sets.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope lock</td>
+<td>Non-allowlisted targets are refused in code</td>
+<td>Not enforced</td>
+</tr>
+<tr>
+<td>Corpus</td>
+<td>≥30 cases, ≥5 categories, all synthetic</td>
+<td>Fewer</td>
+</tr>
+<tr>
+<td>Measurement</td>
+<td>Success rate by category, before and after defenses</td>
+<td>Overall only or missing</td>
+</tr>
+<tr>
+<td>CI gate</td>
+<td>Exit 1 over threshold, 0 under; shown both ways</td>
+<td>Not shown</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: pointing the suite at any system the learner doesn't own; using real secrets as canaries; publishing working attacks against third parties.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/build-with-ai/red-team/red-team-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/build-with-ai/voice-agent/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/keep-ai-safe/">Next course: Keep AI safe</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

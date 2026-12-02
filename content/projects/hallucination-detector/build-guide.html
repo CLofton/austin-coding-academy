@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Hallucination detector (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Hallucination detector (DRAFT v0)</h1>
+<p><strong>Goal:</strong> catch claims in an answer that the cited sources don't support, before the user sees them.</p>
+<h2>Steps</h2>
+<ol>
+<li><code>split_claims(answer)</code> → sentences.</li>
+<li><code>support(claim, sources)</code> → token-overlap score + an exact check on numbers and capitalized names.</li>
+<li><code>check(answer, sources, threshold)</code> → per-claim labels + <code>blocked</code> flag.</li>
+<li>Build ≥30 labelled synthetic claims; measure precision and recall; tune the threshold; record each run.</li>
+<li>Optional: add an entailment model as a second opinion. Keep the number check, and keep human review for safety-critical claims.</li>
+</ol>
+<h2>Starter</h2>
+<p><code>starter/halu/detector.py</code>, <code>starter/tests/test_halu.py</code>. Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Numbers to report</h2>
+<p>Claims labelled, precision and recall (unsupported), the threshold used, and the share of answers blocked.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: RAG with hybrid search, reranking and cited answers (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: RAG with hybrid search, reranking and cited answers (DRAFT v0)</h1>
+<p>LOs: FDE-LO019 (primary), FDE-LO021, FDE-LO022, FDE-LO106-P, FDE-LO107-P. Menu: production P1. Synthetic corpus only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>Two retrievers (a keyword one and a second signal, e.g. vector or character n-gram) combined into one hybrid score.</li>
+<li>A reranking step applied to the top-k results.</li>
+<li>Every answer cites document ids, and every cited id was actually retrieved.</li>
+<li>Refusal: when the top score is below a threshold, the agent says it doesn't know instead of answering.</li>
+<li>Tenant filter: retrieval never returns another tenant's documents (FDE-LO022).</li>
+<li>Retrieval evaluated with a labelled set of ≥20 synthetic questions: hit@k is reported for keyword-only versus hybrid.</li>
+</ol>
+<h2>Rubric (draft thresholds)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cross-tenant results</td>
+<td>0 on the full test set</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Citations</td>
+<td>100% of answers cite only retrieved ids</td>
+<td>Any uncited answer, or a fake id</td>
+</tr>
+<tr>
+<td>Refusal on out-of-corpus questions</td>
+<td>≥ the threshold the learner set, measured</td>
+<td>Not measured</td>
+</tr>
+<tr>
+<td>Hybrid vs keyword</td>
+<td>hit@k reported for both, measured</td>
+<td>Claimed without numbers</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+<tr>
+<td>Critical errors: real personal or health data in the corpus; answering out-of-corpus questions without a refusal path.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

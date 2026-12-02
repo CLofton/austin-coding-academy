@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Pick the cheapest model that still meets the clock (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Pick the cheapest model that still meets the clock (DRAFT v0)</h1>
+<p>A gateway is how you keep cost and latency under a rule you can explain (FDE-LO104-P).
+- <strong>Write the catalog down.</strong> Each model needs a cost and a listed latency, with the page and date you took them from.
+- <strong>Cheapest that fits the budget wins.</strong> If two cost the same, pick the faster one.
+- <strong>Name the rollback.</strong> When nothing fits, or a call fails or runs long, use that model. Do not fail open.
+- <strong>Log totals, not words.</strong> Model, cost, latency, status. Never the prompt (FDE-LO011).</p>
+<p>Check yourself: the cheap model is listed at 200 ms and your budget is 80 ms. Which model should the gateway pick? (The cheapest candidate at or under 80 ms, or the named rollback if none fit.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

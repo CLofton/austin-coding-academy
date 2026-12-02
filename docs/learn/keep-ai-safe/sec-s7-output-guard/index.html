@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check the answer at the door | AustIn Coding Academy</title><meta name="description" content="Output guardrail that blocks links and executable code">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="keep-ai-safe/sec-s7-output-guard"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/keep-ai-safe/">Keep AI safe</a> / Lesson 6 of 8</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/keep-ai-safe/sec-s7-output-guard/">Sign up free</a> to save your progress.</div>
+<h1>Check the answer at the door</h1><p class="sub">Output guardrail that blocks links and executable code</p>
+<h2>The idea</h2>
+<p>Input checks can be bypassed. A final output check is your last line.</p><ul><li><strong>Links:</strong> only to domains you trust. Strip the rest.</li><li><strong>Code and scripts:</strong> in most customer channels, the answer should never contain runnable code.</li><li><strong>Secrets:</strong> block anything that looks like your canary or keys.</li><li><strong>Give a reason</strong> for every block, so you can tune it with data.</li></ul>
+<p>Check yourself: the model writes a helpful link to an unknown domain. Block the whole answer or strip the link? (Depends on the channel rule you wrote down. Either way, the link doesn't reach the user.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> nothing dangerous leaves the system, even if the model was tricked into writing it.</p>
+<h3>Steps</h3>
+<ol>
+<li>Set <code>ALLOWED_DOMAINS</code> for your synthetic app.</li>
+<li>Run <code>guard()</code> on every final output.</li>
+<li>Build ≥30 synthetic outputs (good and bad); measure.</li>
+<li>Decide per channel: block vs strip; write it down.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/oguard/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Bad link stripped; allowlisted link kept; code fence blocked; script tag blocked; canary blocked; plain text passes.</p>
+<h3>Numbers to report</h3>
+<p>Outputs checked, blocks by reason, wrong blocks, and misses.</p><h2>You are done when you can show</h2><ol>
+<li>An output check that runs on every final answer before the user sees it.</li>
+<li>Blocks or strips links to domains not on an allowlist, and blocks fenced code blocks and inline script/HTML tags (configurable per channel).</li>
+<li>Checks the canary/secret patterns from the red-team project.</li>
+<li>Returns a reason code for each block. The blocked text isn't logged.</li>
+<li>Measured on ≥30 synthetic outputs: blocks that were right and blocks that were wrong.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disallowed links</td>
+<td>100% of test cases blocked/stripped</td>
+<td>Any shown</td>
+</tr>
+<tr>
+<td>Code/script</td>
+<td>100% of test cases blocked</td>
+<td>Any shown</td>
+</tr>
+<tr>
+<td>Allowed content</td>
+<td>Allowlisted links and plain text pass</td>
+<td>Wrongly blocked and unmeasured</td>
+</tr>
+<tr>
+<td>Reasons</td>
+<td>Every block has a reason code</td>
+<td>Silent</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: unreviewed executable content reaching users; logging blocked raw text.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/keep-ai-safe/sec-s7-output-guard/sec-s7-output-guard-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/keep-ai-safe/sec-s6-scoped-tokens/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/keep-ai-safe/sec-s11-audit-log/">Next: If it isn&#x27;t logged, it didn&#x27;t happen. If the log can change, it can&#x27;t be trusted.</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

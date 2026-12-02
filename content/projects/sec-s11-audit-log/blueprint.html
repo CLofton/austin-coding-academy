@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: Append-only audit log for every agent action (security S11) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: Append-only audit log for every agent action (security S11) (DRAFT v0)</h1>
+<p>LOs: FDE-LO004 (primary), FDE-LO028, FDE-LO011; Spine 4. Menu: security S11. Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>Every agent action writes one record: time, actor, action, tool, decision, and hashes of the prompt, context and output (not the raw text; FDE-LO011).</li>
+<li>Records are hash-chained, so editing, deleting or reordering any past record is detected.</li>
+<li>A <code>verify()</code> that reports the first broken record.</li>
+<li>Reconstruction: given a record id, show what happened in order, without needing raw sensitive content (FDE-LO004).</li>
+</ol>
+<h2>Rubric (draft thresholds, board may change)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coverage</td>
+<td>100% of agent actions in the test run have a record</td>
+<td>Any missing</td>
+</tr>
+<tr>
+<td>Tamper detection</td>
+<td>Edit, delete and reorder each detected</td>
+<td>Any missed</td>
+</tr>
+<tr>
+<td>Content</td>
+<td>Hashes only, no raw prompts or outputs</td>
+<td>Raw text stored</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table>
+<p>Critical errors (automatic fail): raw sensitive content in the log; a log that can be edited without detection.</p>
+<p>Missing: hash-chaining detects tampering but does not stop deletion of the whole file. Production needs write-once storage, which is out of scope here.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

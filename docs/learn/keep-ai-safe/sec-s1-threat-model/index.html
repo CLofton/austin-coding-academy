@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw the map before you build the road | AustIn Coding Academy</title><meta name="description" content="Threat model for an agent that reads email and writes to a CRM">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="keep-ai-safe/sec-s1-threat-model"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/keep-ai-safe/">Keep AI safe</a> / Lesson 1 of 8</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/keep-ai-safe/sec-s1-threat-model/">Sign up free</a> to save your progress.</div>
+<h1>Draw the map before you build the road</h1><p class="sub">Threat model for an agent that reads email and writes to a CRM</p>
+<h2>The idea</h2>
+<p>A threat model is a map of where data comes from, where it goes, and who can trigger what.</p><ul><li><strong>Untrusted inputs</strong> include any text from outside: emails, web pages, uploaded files, and tool results.</li><li><strong>Privileged sinks</strong> are actions with consequences: writing records, sending messages, paying.</li><li><strong>Every path between them</strong> is a possible injection route, even when it passes through the model.</li><li><strong>Name the mitigation, or write Open.</strong> An honest gap beats a hidden one.</li></ul>
+<p>Check yourself: an email is summarized by the model, and the summary decides which CRM field to update. Is that an attack path? (Yes. Email → model → CRM write.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> find every way untrusted text can reach a dangerous action, before you build.</p>
+<h3>Steps</h3>
+<ol>
+<li>Describe your synthetic system in <code>components</code> and <code>flows</code>.</li>
+<li>Run <code>attack_paths()</code>.</li>
+<li>Add a mitigation per path in <code>mitigations</code>.</li>
+<li>Run <code>open_paths()</code> until it's empty or every remaining path is a deliberate Open.</li>
+<li>Write the checklist.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/tm/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Finds an indirect path through the model; a mitigation closes a path; a sensitive flow to an external component is flagged; a cycle doesn't loop forever.</p>
+<h3>Numbers to report</h3>
+<p>Components, flows, attack paths found, mitigated, Open, sensitive-external flows.</p><h2>You are done when you can show</h2><ol>
+<li>A system map as data: components with a trust level, and data flows between them, each labelled with a sensitivity.</li>
+<li>Every path from an untrusted input (e.g. inbound email) to a privileged action (CRM write, outbound send) is listed automatically.</li>
+<li>Every listed path has a named mitigation, or is marked Open.</li>
+<li>Every flow carrying sensitive data to an external component is flagged.</li>
+<li>A one-page threat and failure checklist.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Path coverage</td>
+<td>100% of untrusted→privileged paths found (checked against a hand list)</td>
+<td>Any missed</td>
+</tr>
+<tr>
+<td>Mitigations</td>
+<td>Every path has a mitigation or an explicit Open</td>
+<td>Silent gaps</td>
+</tr>
+<tr>
+<td>Sensitivity</td>
+<td>Every flow labelled</td>
+<td>Unlabelled flows</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: real customer systems or data in the model; an untrusted→privileged path left unlisted.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/keep-ai-safe/sec-s1-threat-model/sec-s1-threat-model-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/keep-ai-safe/sec-s3-tool-guard/">Next: The model doesn&#x27;t get to choose its own permissions</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

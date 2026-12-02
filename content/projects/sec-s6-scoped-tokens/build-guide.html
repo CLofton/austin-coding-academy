@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Auth broker: agent acts with scoped, time-limited tokens (security S6) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Auth broker: agent acts with scoped, time-limited tokens (security S6) (DRAFT v0)</h1>
+<p><strong>Goal:</strong> the agent can do exactly what it was allowed, for a short time, and nothing else.</p>
+<h2>Steps</h2>
+<ol>
+<li>Generate a test key from an environment variable (never commit it).</li>
+<li>Issue a read-only token; call a fake API.</li>
+<li>Request a write scope without approval and see it refused; then with approval.</li>
+<li>Tamper with a token and let it expire; confirm the rejections.</li>
+<li>Check that the logs are clean.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/authb/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Valid read; expired; tampered; wrong scope; write scope needs approval; logs are clean.</p>
+<h2>Numbers to report</h2>
+<p>Tokens issued by scope, rejections by reason, and write scopes issued without approval (must be 0).</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

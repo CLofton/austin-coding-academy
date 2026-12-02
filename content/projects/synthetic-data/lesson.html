@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Make the test data, then prove it is safe to use (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Make the test data, then prove it is safe to use (DRAFT v0)</h1>
+<p>A synthetic set is useful only if you can show it is private, held out, and measured (FDE-LO102-P, FDE-LO023).
+- <strong>Write the templates down.</strong> Fill them from a closed lexicon. A seed should give the same rows again.
+- <strong>Check privacy and leakage.</strong> Identifier patterns fail closed. Exact text must not appear in the golden set.
+- <strong>Gate on the golden set.</strong> If the pass rate drops, do not release.
+- <strong>Report totals, not row text</strong> (FDE-LO011). The starter fills templates. It is not a trained generator.</p>
+<p>Check yourself: your new predictor scores 0.75 on the golden set and last week's score was 1.0. Do you release? (No. The gate must block the regression.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

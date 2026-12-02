@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: Document pipeline that parses messy PDFs, tables and scans (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: Document pipeline that parses messy PDFs, tables and scans (DRAFT v0)</h1>
+<p>LOs: FDE-LO109-P (primary), FDE-LO011, FDE-LO003. Menu: production P10 (stretch). Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>An ingestion step that accepts a set of synthetic documents, labels each one with a sensitivity (FDE-LO003), and fails closed on missing pages or the same identifier patterns used in the privacy-masking project.</li>
+<li>A transform step that turns each page into user-facing items with a page citation, a kind (text, table, or scan), and a confidence score (FDE-LO109-P).</li>
+<li>A user-facing path that keeps items at or above a written confidence threshold and refuses the rest, rather than silently dropping or inventing text.</li>
+<li>A governance report of totals only: documents, pages by kind, accepted, refused, errors. Page body text is never stored in the report (FDE-LO011).</li>
+<li>Lineage on every accepted item: source document id and page.</li>
+</ol>
+<h2>Rubric (draft thresholds, board may change)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingestion</td>
+<td>Sensitivity is labelled; missing pages, duplicate ids, and identifier patterns fail closed</td>
+<td>Unlabelled docs, or a privacy hit accepted</td>
+</tr>
+<tr>
+<td>Transform / path</td>
+<td>Items carry a page citation and a kind; below-threshold items are refused, not silently kept</td>
+<td>Missing citations, or weak items published</td>
+</tr>
+<tr>
+<td>Content leakage</td>
+<td>0 page-body strings in the totals report</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Document, page, accepted and refused counts match a hand check on the test set</td>
+<td>Mismatch or invented numbers</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table>
+<p>Critical errors (automatic fail): real personal data in a document; a totals report that stores page body text; publishing a below-threshold item as if it were accepted.</p>
+<p>Missing: No existing LO covers PDF, table, or scan parsing (board: P10 is stretch, no new LO). The starter accepts already-extracted page records. It does not parse PDF, table, or scan binaries, and no such fixture binaries are included.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

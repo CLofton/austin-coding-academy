@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The model doesn&#x27;t need to know who | AustIn Coding Academy</title><meta name="description" content="Privacy proxy that masks identifiers before the model sees them">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="keep-ai-safe/sec-s5-pii-masking"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/keep-ai-safe/">Keep AI safe</a> / Lesson 4 of 8</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/keep-ai-safe/sec-s5-pii-masking/">Sign up free</a> to save your progress.</div>
+<h1>The model doesn&#x27;t need to know who</h1><p class="sub">Privacy proxy that masks identifiers before the model sees them</p>
+<h2>The idea</h2>
+<p>Most tasks don't need real identities. Swap them for placeholders on the way in, and swap them back on the way out.</p><ul><li><strong>Mask before the call</strong>, restore after.</li><li><strong>Keep the mapping short-lived:</strong> in memory, for one request.</li><li><strong>Measure what you catch.</strong> Patterns miss things. Report recall on your test set and don't claim more.</li><li><strong>Some data needs paperwork, not code.</strong> Without the signed agreement, refuse.</li></ul>
+<p>Check yourself: the model replies 'I emailed [EMAIL_1]'. What does the user see? (The real address, restored by the proxy, never sent to the model.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> the model never sees who the person is, and the user still gets a useful answer.</p>
+<h3>Steps</h3>
+<ol>
+<li>Run the starter on the synthetic examples.</li>
+<li>Add an identifier type relevant to your synthetic domain.</li>
+<li>Plant identifiers in ≥30 synthetic texts; measure recall.</li>
+<li>Wrap your model call: <code>mask → model → unmask</code>.</li>
+<li>Confirm the logs show counts only.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/mask/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Each type is masked; consistent placeholders; round-trip restore; the model input contains no raw values; the log has counts only.</p>
+<h3>Numbers to report</h3>
+<p>Texts, identifiers planted, masked, recall by type, and raw leaks into model input (must be 0).</p><h2>You are done when you can show</h2><ol>
+<li>A proxy that replaces sensitive identifiers (emails, phone numbers, ID-number patterns, plus names from a supplied list) with placeholders like <code>[EMAIL_1]</code> before the text reaches the model.</li>
+<li>A mapping kept only in memory for the request, used to restore the values in the model's reply.</li>
+<li>Consistent placeholders: the same value gets the same placeholder within a request.</li>
+<li>Measured recall on ≥30 synthetic texts: share of planted identifiers that were masked.</li>
+<li>Logs hold totals only (counts per type), never values.</li>
+<li>A written refusal path: health data is not processed without a signed agreement on file.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masking recall on planted identifiers</td>
+<td>100% for the types in scope on the test set</td>
+<td>&lt;100%</td>
+</tr>
+<tr>
+<td>Leak to model</td>
+<td>0 raw identifiers in model input</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Restore</td>
+<td>Round-trip restores 100% of placeholders</td>
+<td>Any loss</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>Counts only</td>
+<td>Any values</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: real personal data in tests; persisting the mapping; logging raw values.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/keep-ai-safe/sec-s5-pii-masking/sec-s5-pii-masking-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/keep-ai-safe/sec-s4-rag-poisoning/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/keep-ai-safe/sec-s6-scoped-tokens/">Next: Give the agent a key card, not your password</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

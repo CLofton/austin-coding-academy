@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write your own functions | AustIn Coding Academy</title><meta name="description" content="Name a few steps once, then use them anywhere.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="python/functions"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/python/">Python from zero</a> / Lesson 6 of 9</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/python/functions/">Sign up free</a> to save your progress.</div>
+<h1>Write your own functions</h1><p class="sub">Name a few steps once, then use them anywhere.</p>
+
+<p>A function is a named set of steps. You define it once with <code>def</code>. Then you call it as often as you like.</p>
+<div class="runner"><textarea>def greet(name):
+    print(f"Hi, {name}!")
+
+greet("Ana")
+greet("Ben")</textarea></div>
+
+<h2>Send a value back with return</h2>
+<p><code>return</code> hands a result back to the code that called the function.</p>
+<div class="runner" data-expect="25"><textarea>def square(n):
+    return n * n
+
+result = square(5)
+print(result)</textarea></div>
+
+<h2>More than one input</h2>
+<div class="runner"><textarea>def tip(bill, percent=20):
+    return round(bill * percent / 100, 2)
+
+print(tip(50))       # uses the default 20%
+print(tip(50, 15))   # uses 15%</textarea></div>
+
+<h2>Why functions help</h2>
+<ul>
+<li>You fix a bug in one place.</li>
+<li>Your code reads like plain steps.</li>
+<li>You can test each piece on its own.</li>
+</ul>
+
+<div class="check">
+<h3>Check yourself</h3>
+<p>Finish <code>add</code> so it returns the sum of <code>a</code> and <code>b</code>. It should print <code>10</code>.</p>
+<div class="runner" data-expect="10"><textarea>def add(a, b):
+    return 0
+
+print(add(4, 6))</textarea></div>
+</div>
+
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/python/lists-and-dicts/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/python/errors/">Next: Read errors and handle them</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script><script src="/austin-coding-academy/js/runner.js"></script></body></html>

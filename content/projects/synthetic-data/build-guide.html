@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Synthetic data generator for training and testing (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Synthetic data generator for training and testing (DRAFT v0)</h1>
+<p><strong>Goal:</strong> generate a synthetic labelled set that stays clear of a frozen eval set, then use that eval set to gate a release.</p>
+<h2>Steps</h2>
+<ol>
+<li>Review <code>TEMPLATES</code>, <code>LEXICON</code>, and <code>GOLDEN</code> (Sample Clinic A). Keep the lexicon synthetic.</li>
+<li>Run <code>generate()</code> with a fixed seed. Re-run it and confirm the same rows.</li>
+<li>Run <code>curate()</code> against <code>GOLDEN</code>. Fix any privacy or leak errors.</li>
+<li>Score a predictor with <code>evaluate()</code> on <code>GOLDEN</code>. Show one <code>gate()</code> that releases and one that blocks a regression.</li>
+<li>Write <code>report()</code> from the measured figures only.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/syndata/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Same seed is deterministic; labels come from the templates; generated rows are privacy-clear and do not leak into golden; a dirty lexicon or missing slot fails closed; curate flags overlap, privacy, and unknown labels; the stub scores golden perfectly and a weak stub does not; gate blocks a regression and allows a hold or gain; the report is totals only; empty generate and evaluate; different seeds differ.</p>
+<h2>Numbers to report</h2>
+<p>Generated count, curation ok, privacy-clear flag, eval n, pass rate, gate decision. Measured only.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

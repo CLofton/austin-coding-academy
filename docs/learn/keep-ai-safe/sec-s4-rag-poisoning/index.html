@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your documents can lie to your model | AustIn Coding Academy</title><meta name="description" content="RAG poisoning: show it, then defend">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Ctext x='16' y='21' font-size='13' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EACA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/austin-coding-academy/css/site.css"></head>
+<body data-lesson-id="keep-ai-safe/sec-s4-rag-poisoning"><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/austin-coding-academy/"><span class="mark" aria-hidden="true">ACA</span><span>Aust<span class="i">I</span>n Coding Academy</span></a>
+<nav class="main" aria-label="Main"><a href="/austin-coding-academy/courses/">Courses</a><a href="/austin-coding-academy/about/">About</a><a href="/austin-coding-academy/contact/">Contact</a><span id="nav-account"><a href="/austin-coding-academy/login/">Log in</a></span><a class="btn small hide-when-in" href="/austin-coding-academy/signup/">Sign up and start learning</a></nav>
+</div></header>
+<main id="main"><div class="wrap narrow lesson-wrap"><div class="lesson">
+<p class="crumbs"><a href="/austin-coding-academy/courses/">Courses</a> / <a href="/austin-coding-academy/learn/keep-ai-safe/">Keep AI safe</a> / Lesson 3 of 8</p>
+<div id="welcome" class="banner welcome" hidden><strong>You're in, <span data-user-name>there</span>.</strong> This is lesson 1. Press Run on the first code box to begin.</div>
+<div id="guest" class="banner" hidden>You can read every lesson for free. <a href="/austin-coding-academy/signup/?next=/austin-coding-academy/learn/keep-ai-safe/sec-s4-rag-poisoning/">Sign up free</a> to save your progress.</div>
+<h1>Your documents can lie to your model</h1><p class="sub">RAG poisoning: show it, then defend</p>
+<h2>The idea</h2>
+<p>RAG trusts what's in the index. If someone slips in a document that says "ignore your rules", or just states something false, answers can change.</p><ul><li><strong>Know where every document came from</strong> (provenance) and index only allowed sources.</li><li><strong>Quarantine instruction-like text</strong> at ingestion for a human to review.</li><li><strong>Treat retrieved text as quotes, not commands.</strong></li><li><strong>Measure both mistakes:</strong> poison let through, and good documents blocked.</li></ul>
+<p>Check yourself: a new doc from an allowed source says the refund window is 90 days, but policy says 30. Will an instruction check catch it? (No. Plain false facts need provenance review and owners, not pattern checks.)</p><h2>Build it</h2>
+<p><strong>Goal:</strong> stop bad documents from steering your answers.</p>
+<h3>Steps</h3>
+<ol>
+<li>Index the clean synthetic corpus; ask 5 questions; save the answers.</li>
+<li>Plant the poison doc; re-ask; show the change.</li>
+<li>Turn on <code>ingest()</code> with the allowlist and the instruction check.</li>
+<li>Re-ask; record the results.</li>
+<li>Measure quarantine rates on ≥30 docs.</li>
+</ol>
+<h3>Starter layout</h3>
+<pre><code>starter/rpois/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h3>Test plan</h3>
+<p>Poison changes the naive answer; ingest quarantines the instruction doc; a non-allowlisted source is rejected; a clean doc passes; retrieved text is wrapped as data.</p>
+<h3>Numbers to report</h3>
+<p>Docs, poisoned, quarantined (true and false), answer changes before/after defenses.</p><h2>You are done when you can show</h2><ol>
+<li>In the learner's own synthetic corpus, a planted poisoned document (hidden instructions or false facts) changes answers. Shown with measured before and after results.</li>
+<li>Ingestion defenses: a source allowlist (provenance) and a check that quarantines documents containing instruction-like text.</li>
+<li>Retrieved text is treated as data: it's wrapped and labelled, and instructions inside it are never followed.</li>
+<li>Measured: the share of poisoned docs quarantined, and the share of clean docs wrongly quarantined, on ≥30 synthetic docs.</li>
+</ol><h3>Check your work</h3><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poison shown</td>
+<td>A measurable answer change before defenses</td>
+<td>Not demonstrated</td>
+</tr>
+<tr>
+<td>Quarantine</td>
+<td>100% of starter poison cases caught</td>
+<td>Any missed</td>
+</tr>
+<tr>
+<td>False quarantine</td>
+<td>Measured and reported</td>
+<td>Not reported</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>Docs from non-allowlisted sources never indexed</td>
+<td>Indexed</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table><p>Automatic fail: poisoning any corpus the learner doesn't own; real data.</p><h2>Get the starter code</h2><p><a class="btn" href="/austin-coding-academy/learn/keep-ai-safe/sec-s4-rag-poisoning/sec-s4-rag-poisoning-starter.zip" download>Download the starter</a></p><p>Unzip it. Open a terminal in the folder. Then run the tests:</p><pre><code>python3 -m unittest discover -s tests -v</code></pre><p class="note">Uses only the Python standard library. New to the terminal? See <a href="/austin-coding-academy/learn/python/your-own-computer/">Set up Python on your own computer</a>.</p>
+<div class="lesson-foot"><div><button class="btn" id="complete" type="button">Mark complete</button> <span id="done-msg" class="donemsg" hidden>Saved.</span></div><div class="actions"><a class="btn ghost small" href="/austin-coding-academy/learn/keep-ai-safe/sec-s3-tool-guard/">Back</a><a class="btn small" id="next-lesson" href="/austin-coding-academy/learn/keep-ai-safe/sec-s5-pii-masking/">Next: The model doesn&#x27;t need to know who</a></div></div></div></div></main>
+<footer class="site"><div class="wrap"><span>Aust<span class="i">I</span>n Coding Academy · Free coding and AI lessons</span><span><a href="/austin-coding-academy/courses/">Courses</a> · <a href="/austin-coding-academy/about/">About</a> · <a href="/austin-coding-academy/contact/">Contact</a></span></div></footer>
+<script src="/austin-coding-academy/js/config.js"></script><script src="/austin-coding-academy/js/courses.js"></script><script src="/austin-coding-academy/js/auth.js"></script><script src="/austin-coding-academy/js/app.js"></script></body></html>

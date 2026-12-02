@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: LLM gateway that routes between models by cost and latency (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: LLM gateway that routes between models by cost and latency (DRAFT v0)</h1>
+<p>LOs: FDE-LO104-P (primary), FDE-LO011, FDE-LO049. Menu: production P3 (stretch). Synthetic data only.. Menu: production P3 (stretch). Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>A written model catalog with cost and listed latency for each model (cite the price page and date; no hard-coded live prices).</li>
+<li>A router that picks the cheapest candidate whose listed latency is within the request budget.</li>
+<li>Explicit rollback: if no candidate meets the budget, or a chosen call fails or runs over budget, the gateway uses a named rollback model (FDE-LO104-P).</li>
+<li>Totals-only spans: model, tokens, cost, latency, status, rollback flag. Prompts, outputs and secrets are never stored (FDE-LO011).</li>
+<li>A report over ≥50 synthetic requests: calls per model, total cost, p95 latency, rollback count, and the written rollback rule.</li>
+</ol>
+<h2>Rubric (draft thresholds, board may change)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Routing</td>
+<td>Cheapest in-budget candidate is chosen; ties go to the lower listed latency</td>
+<td>A costlier or over-budget candidate is chosen first</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Budget misses and failed/over-budget calls use the named rollback model</td>
+<td>No rollback, or rollback is not named</td>
+</tr>
+<tr>
+<td>Content leakage</td>
+<td>0 prompt/output/secret strings stored</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Calls, cost, p95, rollback count match a hand check on the test set</td>
+<td>Mismatch or invented numbers</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table>
+<p>Critical errors (automatic fail): storing raw prompts, outputs or keys; cost numbers with no written price table; a silent path that skips the named rollback.</p>
+<p>Missing: No existing LO covers model routing (board: P3 is stretch, no new LO). Real per-token prices and latency SLOs are not sourced here. Learners must cite the price page and date they used.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

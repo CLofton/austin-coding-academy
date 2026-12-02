@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Why a demo isn&#x27;t a release (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Why a demo isn't a release (DRAFT v0)</h1>
+<p>A demo shows a model can answer once. A release needs evidence it still answers correctly after every change. That evidence is an eval pipeline: a fixed set of tasks with known good answers, graders that score them the same way every time, and a gate that stops a deploy when results get worse.</p>
+<p>Key ideas:
+- <strong>Golden set:</strong> small, synthetic, versioned. Add a task every time you find a new failure (FDE-LO029).
+- <strong>Graders:</strong> start with deterministic graders. Model-as-judge has limits, and safety-critical judgments need a human (FDE-LO111-P).
+- <strong>Regression ≠ lower average.</strong> One previously passing task that now fails is a regression even if the average holds steady.
+- <strong>Totals-only reporting:</strong> report counts and ids, never raw inputs.</p>
+<p>Check yourself: if the pass rate goes from 90% to 90% but task 7 now fails, should the gate block? (Yes.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

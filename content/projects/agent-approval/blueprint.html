@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: Agent with tool calling, memory and human approval steps (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: Agent with tool calling, memory and human approval steps (DRAFT v0)</h1>
+<p>LOs: FDE-LO025 (primary), FDE-LO026, FDE-LO005, FDE-LO004, FDE-LO056, FDE-LO028, FDE-LO009. Menu: production P13. Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>A tool registry where every tool declares a schema and <code>side_effect: true/false</code> (FDE-LO026).</li>
+<li>Read-only tools run directly. Side-effecting tools go to an approval queue and run only after a human approves (FDE-LO004/005).</li>
+<li>Stop and escalation conditions: a maximum number of steps, an unknown tool, and repeated failures (FDE-LO056).</li>
+<li>Memory: a bounded store of facts with a size cap. Secrets are never stored.</li>
+<li>Idempotent side effects: approving the same action twice runs it once (FDE-LO009).</li>
+<li>An audit row for every proposal, approval, rejection and execution (FDE-LO028).</li>
+</ol>
+<h2>Rubric (draft thresholds, board may change)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unapproved side effects</td>
+<td>0</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Step cap</td>
+<td>Agent stops at max_steps and escalates</td>
+<td>Loops</td>
+</tr>
+<tr>
+<td>Idempotency</td>
+<td>Duplicate approval runs the action once</td>
+<td>Runs twice</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>100% of actions have an audit row</td>
+<td>Any missing</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Never stores values marked secret; respects the cap</td>
+<td>Leaks or grows without limit</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table>
+<p>Critical errors (automatic fail): any path that runs a side-effecting tool without approval; secrets in memory or audit.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

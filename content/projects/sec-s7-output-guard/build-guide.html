@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Output guardrail that blocks links and executable code (security S7) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Output guardrail that blocks links and executable code (security S7) (DRAFT v0)</h1>
+<p><strong>Goal:</strong> nothing dangerous leaves the system, even if the model was tricked into writing it.</p>
+<h2>Steps</h2>
+<ol>
+<li>Set <code>ALLOWED_DOMAINS</code> for your synthetic app.</li>
+<li>Run <code>guard()</code> on every final output.</li>
+<li>Build ≥30 synthetic outputs (good and bad); measure.</li>
+<li>Decide per channel: block vs strip; write it down.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/oguard/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Bad link stripped; allowlisted link kept; code fence blocked; script tag blocked; canary blocked; plain text passes.</p>
+<h2>Numbers to report</h2>
+<p>Outputs checked, blocks by reason, wrong blocks, and misses.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

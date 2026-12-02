@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Privacy proxy that masks identifiers before the model sees them (security S5) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Privacy proxy that masks identifiers before the model sees them (security S5) (DRAFT v0)</h1>
+<p><strong>Goal:</strong> the model never sees who the person is, and the user still gets a useful answer.</p>
+<h2>Steps</h2>
+<ol>
+<li>Run the starter on the synthetic examples.</li>
+<li>Add an identifier type relevant to your synthetic domain.</li>
+<li>Plant identifiers in ≥30 synthetic texts; measure recall.</li>
+<li>Wrap your model call: <code>mask → model → unmask</code>.</li>
+<li>Confirm the logs show counts only.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/mask/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Each type is masked; consistent placeholders; round-trip restore; the model input contains no raw values; the log has counts only.</p>
+<h2>Numbers to report</h2>
+<p>Texts, identifiers planted, masked, recall by type, and raw leaks into model input (must be 0).</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

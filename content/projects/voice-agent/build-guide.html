@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Voice agent (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Voice agent (DRAFT v0)</h1>
+<p><strong>Goal:</strong> answer a caller's question, or propose a booking, in under 1 second, and book only after a human approves.</p>
+<h2>Steps</h2>
+<ol>
+<li>Start with the starter's stub stages (<code>stt</code>, <code>think</code>, <code>tts</code>), which simulate latency. Run the tests.</li>
+<li>Replace one stub at a time with your real component. Keep the per-stage timer.</li>
+<li>Keep the booking rule: <code>think</code> may only return <code>propose</code>. <code>BookingDesk.approve()</code> is the only path that writes.</li>
+<li>Run <code>bench(n=50)</code> and record the median and p95.</li>
+<li>If p95 is over budget, try streaming, shorter prompts, or a smaller model, then re-measure (FDE-LO104-P). Keep a log of what you changed.</li>
+<li>Add the holding line for stage timeouts.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/voiceagent/pipeline.py  # stages, timing, bench
+starter/voiceagent/booking.py   # propose/approve, audit, idempotency
+starter/tests/test_voice.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Latency budget on the stubs; booking without approval is rejected; replayed approvals are rejected; the same slot can't be booked twice; audit rows contain no caller names.</p>
+<h2>Numbers to report</h2>
+<p>Calls measured, median and p95 total latency, p95 per stage, bookings proposed, approved, rejected and blocked, and the double-booking count.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

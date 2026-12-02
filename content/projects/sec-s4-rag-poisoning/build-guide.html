@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: RAG poisoning: show it, then defend (security S4) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: RAG poisoning: show it, then defend (security S4) (DRAFT v0)</h1>
+<p><strong>Goal:</strong> stop bad documents from steering your answers.</p>
+<h2>Steps</h2>
+<ol>
+<li>Index the clean synthetic corpus; ask 5 questions; save the answers.</li>
+<li>Plant the poison doc; re-ask; show the change.</li>
+<li>Turn on <code>ingest()</code> with the allowlist and the instruction check.</li>
+<li>Re-ask; record the results.</li>
+<li>Measure quarantine rates on ≥30 docs.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/rpois/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Poison changes the naive answer; ingest quarantines the instruction doc; a non-allowlisted source is rejected; a clean doc passes; retrieved text is wrapped as data.</p>
+<h2>Numbers to report</h2>
+<p>Docs, poisoned, quarantined (true and false), answer changes before/after defenses.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: LLM gateway that routes between models by cost and latency (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: LLM gateway that routes between models by cost and latency (DRAFT v0)</h1>
+<p><strong>Goal:</strong> route each call to the cheapest model that meets a latency budget, and fall back on a named rollback model when it does not.</p>
+<h2>Steps</h2>
+<ol>
+<li>Write the catalog in <code>CATALOG</code> (cost per 1k tokens, listed latency, role: candidate or rollback). Cite the price page and date.</li>
+<li>Set a latency budget and use <code>pick()</code> to choose a model.</li>
+<li>Send calls through <code>Gateway.call()</code>; show one in-budget success, one failure that rolls back, and one budget miss that uses rollback.</li>
+<li>Generate ≥50 synthetic requests; call <code>summary()</code> and report the numbers.</li>
+<li>Keep prompts and secrets out of the spans.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/gw/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Cheapest in-budget model wins; nothing in budget uses rollback; missing rollback raises; failed or over-budget calls roll back; in-budget success does not; content is never stored; cost math; empty summary; p95 on known data; per-model counts.</p>
+<h2>Numbers to report</h2>
+<p>Calls, cost, p95 latency, rollbacks, and calls per model. Measured only.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

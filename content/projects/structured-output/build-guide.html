@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Structured output extractor with schema validation and retries (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Structured output extractor with schema validation and retries (DRAFT v0)</h1>
+<p><strong>Goal:</strong> turn messy text into data your code can trust, or a clear failure.</p>
+<h2>Steps</h2>
+<ol>
+<li>Write the schema in <code>SCHEMA</code>.</li>
+<li>Use <code>validate()</code>; add a rule of your own.</li>
+<li>Wrap your model call in <code>extract_with_retries()</code>.</li>
+<li>Run ≥30 synthetic docs; report the rates.</li>
+<li>Add one adversarial doc (missing field) and show the fail-closed result.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/sout/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>Validator catches a wrong type, a missing required field, a bad enum value and extra fields; retries recover; the cap returns failure; JSON parse errors count as errors.</p>
+<h2>Numbers to report</h2>
+<p>Docs, first-try valid %, valid after retries %, hard failures, average attempts.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

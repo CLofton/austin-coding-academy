@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assessment blueprint: Local LLM deployed on your own GPU with an API (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Assessment blueprint: Local LLM deployed on your own GPU with an API (DRAFT v0)</h1>
+<p>LOs: FDE-LO031 (primary), FDE-LO108-P, FDE-LO011. Menu: production P12 (stretch). Synthetic data only.</p>
+<h2>What the learner must show</h2>
+<ol>
+<li>A written on-prem or VPC deploy checklist for a local model API: private bind address, parameterized secrets, a local model path, and a named rollback image, with no secrets in the checklist or the container file (FDE-LO031).</li>
+<li>A private-network environment sketch that names the bind host, network, image, rollback image, and model path (FDE-LO108-P).</li>
+<li>The checklist fails closed on a public or wildcard bind, a literal secret, a remote model path, or a missing rollback image.</li>
+<li>A local API stand-in that answers a narrow synthetic task and records totals only: status, latency, tokens in/out, bind host. Prompts, outputs and secrets are never stored (FDE-LO011).</li>
+<li>A health check that is ready only when the stand-in is loaded, and a summary of calls, errors, and token totals.</li>
+</ol>
+<h2>Rubric (draft thresholds, board may change)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pass</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checklist</td>
+<td>Private bind, env: secret refs, local model path, named rollback; container file has no literal secrets</td>
+<td>Public bind, a literal secret, a remote path, or no named rollback</td>
+</tr>
+<tr>
+<td>Sketch</td>
+<td>Bind host, network, image, rollback and path are written down</td>
+<td>Missing fields, or secrets in the sketch</td>
+</tr>
+<tr>
+<td>Content leakage</td>
+<td>0 prompt/output/secret strings stored in spans</td>
+<td>≥1</td>
+</tr>
+<tr>
+<td>Health / summary</td>
+<td>Ready only when loaded; call, error and token counts match a hand check</td>
+<td>Mismatch, or ready when unloaded</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Starter + ≥3 of the learner's own pass</td>
+<td>Any fail</td>
+</tr>
+</tbody>
+</table>
+<p>Critical errors (automatic fail): a secret or key in the checklist or container file; binding the API on a public address; logging a prompt, output or key.</p>
+<p>Missing: No existing LO covers GPU model serving (board: P12 is stretch, no new LO). The starter is not a live GPU server and does not ship model weights or a running container.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

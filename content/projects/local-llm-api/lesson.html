@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson: Run the model on a network you can explain (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Lesson: Run the model on a network you can explain (DRAFT v0)</h1>
+<p>A local model API still needs an on-prem or VPC checklist with no secrets in the file (FDE-LO031, FDE-LO108-P).
+- <strong>Bind privately.</strong> The starter refuses a public or wildcard address.
+- <strong>Parameterize secrets.</strong> Use <code>env:</code> references. A literal key in the checklist or container file fails.
+- <strong>Name the rollback image.</strong> A deploy you cannot roll back is not ready.
+- <strong>Log totals, not words</strong> (FDE-LO011). The starter is a stand-in. It is not a live GPU server.</p>
+<p>Check yourself: your container file has <code>ENV API_KEY=sk-live-example</code>. Does the checklist pass? (No. Secrets must be env references, not literals.)</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>

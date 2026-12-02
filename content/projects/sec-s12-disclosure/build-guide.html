@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build guide: Responsible-disclosure write-up / published threat model (security S12) (DRAFT v0)</title><link rel="stylesheet" href="../../assets/site.css"></head><body><header class="site"><nav><a class="home" href="../../index.html">MindPress School</a><a href="../../program/index.html">Program</a><a href="../../foundation/index.html">Foundation</a><a href="../index.html">Projects</a><a href="../../security/index.html">Security</a><a href="../../interactives/index.html">Interactives</a></nav></header><main><h1>Build guide: Responsible-disclosure write-up / published threat model (security S12) (DRAFT v0)</h1>
+<p><strong>Goal:</strong> write a redacted advisory and portfolio case for a finding in your own sandbox, without sending anything or targeting a third-party system.</p>
+<h2>Steps</h2>
+<ol>
+<li>Review <code>FINDING</code> and <code>THREAT_MODEL</code> (Sample Clinic A email-to-CRM sandbox). Keep the target <code>own-sandbox</code>.</li>
+<li>Run <code>validate_finding()</code> and <code>public_packet()</code>. Confirm identifier patterns are redacted and evidence is totals only.</li>
+<li>Run <code>publish_threat_model()</code> and list every Open gap.</li>
+<li>Record <code>found</code>, <code>drafted</code>, and <code>owner-review</code> on <code>Timeline</code>. Do not record a send.</li>
+<li>Build <code>portfolio_case()</code> from the packet and measured metrics only.</li>
+</ol>
+<h2>Starter layout</h2>
+<pre><code>starter/disclose/core.py
+starter/tests/test_core.py
+</code></pre>
+<p>Run the tests with <code>cd starter &amp;&amp; python3 -m unittest -v</code>.</p>
+<h2>Test plan</h2>
+<p>A valid finding packs; missing fields fail; a third-party target fails; the public packet redacts identifiers and drops payload keys; evidence must be totals; the timeline is append-only and refuses outbound or unknown states; the threat model lists Open gaps and redacts; the portfolio case uses measured metrics and rejects text metrics; invalid severity and empty reproduction fail; the local fixture flag and redact helper work.</p>
+<h2>Numbers to report</h2>
+<p>Required fields present, open gaps, measured evidence totals, timeline length. Measured only.</p></main><footer>Course materials are drafts. All examples use made-up data.</footer></body></html>
