@@ -44,7 +44,7 @@ To fall back to browser-only storage: `ACA_AUTH_PROVIDER=local python3 build.py`
 
 Name is always styled **AustIn Coding Academy**. 100% free, one CTA ("Sign up and start learning"), no application, waitlist or payment.
 Banned in output: in-person, campus, evening, corporate, team training, tuition, cohort, office hours, hire-a-grad, old school names.
-Check: `rg -i -e 'in-person|in person|campus|evening|corporate|team training|tuition|cohort|zollege|mindpress school|austin ai academy' docs`
+Check: `tests/scan-banned.sh docs`
 
 ## Build options
 
